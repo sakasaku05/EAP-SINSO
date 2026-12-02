@@ -1,0 +1,1684 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EAP SINSO SK234551 — Master Study Hub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom scrollbar for horizontal tabs */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .tab-panel { display: none; animation: fadeIn 0.22s ease-out; }
+    .tab-panel.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .answer-box { display: none; }
+    .answer-box.open { display: block; animation: fadeIn 0.2s ease-out; }
+    @media print {
+      .no-print { display: none !important; }
+      .tab-panel { display: block !important; page-break-after: always; }
+      .answer-box { display: block !important; }
+      body { background: #fff !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- ================= STICKY TOP HEADER ================= -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200 shadow-xs">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-slate-900 text-white flex items-center justify-center font-extrabold text-sm tracking-tight shadow-sm shrink-0">
+          SSO
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-extrabold text-slate-900 leading-tight tracking-tight">
+            EAP SINSO SK234551 — Master Study Hub
+          </h1>
+          <p class="text-xs text-slate-500">
+            Departemen Kimia, FSAD ITS • Evaluasi Akhir Praktikum Sintesis Senyawa Organik (6 Percobaan + SE/SN Aromatik)
+          </p>
+        </div>
+      </div>
+      <div class="no-print flex items-center gap-2">
+        <button onclick="window.print()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition cursor-pointer shadow-xs">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
+          </svg>
+          <span class="hidden sm:inline">Cetak / PDF</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ================= STICKY TAB NAVIGATION ================= -->
+    <nav class="no-print border-t border-slate-100 bg-slate-50/90">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 overflow-x-auto no-scrollbar">
+        <div class="flex items-center gap-1.5 py-2 min-w-max" role="tablist">
+          <button onclick="switchTab('p1')" id="btn-p1" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer bg-slate-900 text-white shadow-xs">
+            P1: Dibenzalaseton
+          </button>
+          <button onclick="switchTab('p2')" id="btn-p2" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer text-slate-600 hover:bg-slate-200/70 hover:text-slate-900">
+            P2: Benzoin
+          </button>
+          <button onclick="switchTab('p3')" id="btn-p3" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer text-slate-600 hover:bg-slate-200/70 hover:text-slate-900">
+            P3: Aspirin
+          </button>
+          <button onclick="switchTab('p4')" id="btn-p4" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer text-slate-600 hover:bg-slate-200/70 hover:text-slate-900">
+            P4: Asetanilida
+          </button>
+          <button onclick="switchTab('p5')" id="btn-p5" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer text-slate-600 hover:bg-slate-200/70 hover:text-slate-900">
+            P5: 4-Metilumbelliferona
+          </button>
+          <button onclick="switchTab('p6')" id="btn-p6" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer text-slate-600 hover:bg-slate-200/70 hover:text-slate-900">
+            P6: Chalcon
+          </button>
+          <button onclick="switchTab('bonus')" id="btn-bonus" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200">
+            ★ Bonus: SE &amp; SN Aromatik + Master Cheat Sheet
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ================= MAIN CONTENT ================= -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- ===================================================================== -->
+    <!-- TAB 1: PERCOBAAN 1 — SINTESIS DIBENZALASETON                          -->
+    <!-- ===================================================================== -->
+    <section id="tab-p1" class="tab-panel active space-y-6">
+      <!-- Banner Kisi-Kisi -->
+      <div class="bg-amber-50 border-l-4 border-amber-500 rounded-xl p-5 shadow-xs">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-amber-800 bg-amber-200/70 px-2.5 py-1 rounded-md">
+            Kisi-Kisi Resmi Aslab P1
+          </span>
+          <span class="text-xs font-semibold text-amber-900">Asisten: Raihana Putri Nariswari Fuadi</span>
+        </div>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Percobaan 1: Sintesis Dibenzalaseton</h2>
+        <p class="text-xs text-amber-900 mt-1 font-medium">
+          ⚠️ Catatan Penting Judul: Di Daftar Isi modul tertulis typo <em>"Benzalaseton"</em>, judul yang BENAR adalah <strong>Sintesis Dibenzalaseton</strong> — IUPAC: <span class="font-mono">(1E,4E)-1,5-difenilpenta-1,4-dien-3-on</span>.
+        </p>
+        <ul class="mt-3 space-y-1 text-sm text-slate-800 list-disc list-inside">
+          <li><strong>Fokus 1:</strong> Pahami <strong>peran setiap bahan dan alat</strong> yang digunakan secara spesifik.</li>
+          <li><strong>Fokus 2:</strong> Pahami <strong>cara penggunaan alat gelas &amp; teknik praktikum yang benar</strong> (pipet ukur + propipet, corong Buchner/vakum, termometer di penangas es, <em>magnetic stirrer</em>, teknik KLT).</li>
+        </ul>
+      </div>
+
+      <!-- Mini-TOC Pills -->
+      <div class="no-print flex flex-wrap gap-2 text-xs">
+        <a href="#p1-teori" class="px-3 py-1.5 rounded-full bg-white border border-slate-200 hover:border-slate-400 font-medium text-slate-700 transition">Dasar Teori</a>
+        <a href="#p1-struktur" class="px-3 py-1.5 rounded-full bg-white border border-slate-200 hover:border-slate-400 font-medium text-slate-700 transition">Struktur &amp; Mekanisme</a>
+        <a href="#p1-alat" class="px-3 py-1.5 rounded-full bg-white border border-slate-200 hover:border-slate-400 font-medium text-slate-700 transition">Alat, Bahan &amp; Teknik Gelas</a>
+        <a href="#p1-alir" class="px-3 py-1.5 rounded-full bg-white border border-slate-200 hover:border-slate-400 font-medium text-slate-700 transition">Diagram Alir</a>
+        <a href="#p1-stoik" class="px-3 py-1.5 rounded-full bg-white border border-slate-200 hover:border-slate-400 font-medium text-slate-700 transition">Stoikiometri &amp; KLT</a>
+        <a href="#p1-soal" class="px-3 py-1.5 rounded-full bg-indigo-50 border border-indigo-200 hover:bg-indigo-100 font-semibold text-indigo-800 transition">Prediksi Soal EAP (5)</a>
+      </div>
+
+      <!-- Dasar Teori -->
+      <div id="p1-teori" class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-4">
+        <h3 class="text-lg font-bold text-slate-900 border-b border-slate-100 pb-2">1. Dasar Teori &amp; Konsep Fundamental</h3>
+        <p class="text-sm leading-relaxed text-slate-700">
+          Sintesis dibenzalaseton merupakan reaksi <strong>Kondensasi Aldol Campuran (Reaksi Claisen–Schmidt)</strong> antara aldehida aromatik tanpa hidrogen-α (<strong>benzaldehida</strong>, 2 ekivalen) dengan keton alifatik yang memiliki 6 hidrogen-α (<strong>aseton</strong>, 1 ekivalen) menggunakan katalis basa kuat (<strong>NaOH</strong>).
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+            <h4 class="font-bold text-slate-900 mb-1.5">Mengapa Produknya Dibenzalaseton (Bukan Mono)?</h4>
+            <p class="text-slate-700 text-xs leading-relaxed">
+              Benzaldehida <strong>tidak memiliki H-α</strong> sehingga tidak dapat mengalami <em>self-condensation</em> (hanya bertindak sebagai elektrofil/akseptor). Sebaliknya, aseton memiliki <strong>dua gugus metil (6 H-α)</strong> di kedua sisi karbonil. Setelah kondensasi pertama membentuk <em>benzalaseton</em>, sisi metil kedua masih memiliki 3 H-α yang bersifat asam sehingga langsung mengalami kondensasi kedua dengan molekul benzaldehida kedua.
+            </p>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+            <h4 class="font-bold text-slate-900 mb-1.5">Mengapa Berwarna Kuning Cerah &amp; Isomer (1E,4E)?</h4>
+            <p class="text-slate-700 text-xs leading-relaxed">
+              Dibenzalaseton merupakan <strong>keton α,β,α',β'-tak jenuh</strong> dengan sistem ikatan rangkap terkonjugasi π yang sangat panjang (2 cincin benzena + 2 C=C + 1 C=O). Konjugasi panjang memperkecil celah energi HOMO–LUMO sehingga menyerap cahaya di daerah biru–violet dan memantulkan warna komplementer <strong>kuning cerah</strong>. Konfigurasi <strong>(1E,4E) / trans,trans</strong> dominan karena halangan sterik paling minimal.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Struktur, Retrosintesis, & Mekanisme -->
+      <div id="p1-struktur" class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-5">
+        <h3 class="text-lg font-bold text-slate-900 border-b border-slate-100 pb-2">2. Struktur Kimia, Retrosintesis, &amp; Mekanisme Reaksi</h3>
+
+        <!-- SVG Skema Reaksi & Retrosintesis P1 -->
+        <div class="overflow-x-auto bg-slate-50 border border-slate-200 rounded-xl p-4 flex justify-center">
+          <svg viewBox="0 0 820 265" class="w-full max-w-[820px] h-auto" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="p1-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f172a"/>
+              </marker>
+            </defs>
+            <!-- Label Atas: Sintesis -->
+            <text x="15" y="20" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#0f766e">PERSAMAAN REAKSI SINTESIS (CLAISEN-SCHMIDT)</text>
+
+            <!-- 2 Benzaldehida -->
+            <text x="20" y="82" font-family="Inter, sans-serif" font-size="16" font-weight="700" fill="#0f172a">2</text>
+            <g transform="translate(36, 40)">
+              <polygon points="28,12 48,24 48,48 28,60 8,48 8,24" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+              <line x1="28" y1="17" x2="43" y2="26" stroke="#0f172a" stroke-width="1.5"/>
+              <line x1="43" y1="45" x2="28" y2="54" stroke="#0f172a" stroke-width="1.5"/>
+              <line x1="13" y1="26" x2="13" y2="45" stroke="#0f172a" stroke-width="1.5"/>
+              <line x1="48" y1="36" x2="72" y2="36" stroke="#0f172a" stroke-width="1.8"/>
+              <line x1="70" y1="36" x2="70" y2="16" stroke="#0f172a" stroke-width="1.8"/>
+              <line x1="74" y1="36" x2="74" y2="16" stroke="#0f172a" stroke-width="1.8"/>
+              <text x="72" y="12" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#0f172a">O</text>
+              <line x1="72" y1="36" x2="90" y2="46" stroke="#0f172a" stroke-width="1.8"/>
+              <text x="93" y="51" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#0f172a">H</text>
+              <text x="50" y="80" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#334155">Benzaldehida</text>
+            </g>
+
+            <text x="155" y="82" font-family="Inter, sans-serif" font-size="18" font-weight="700" fill="#0f172a">+</text>
+
+            <!-- Aseton -->
+            <g transform="translate(175, 40)">
+              <text x="6" y="52" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#0f172a">H₃C</text>
+              <line x1="34" y1="46" x2="54" y2="36" stroke="#0f172a" stroke-width="1.8"/>
+              <line x1="52" y1="36" x2="52" y2="16" stroke="#0f172a" stroke-width="1.8"/>
+              <line x1="56" y1="36" x2="56" y2="16" stroke="#0f172a" stroke-width="1.8"/>
+              <text x="54" y="12" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#0f172a">O</text>
+              <line x1="54" y1="36" x2="74" y2="46" stroke="#0f172a" stroke-width="1.8"/>
+              <text x="77" y="52" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#0f172a">CH₃</text>
+              <text x="54" y="80" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#334155">Aseton</text>
+            </g>
+
+            <!-- Panah Reaksi -->
+            <g transform="translate(295, 76)">
+              <line x1="0" y1="0" x2="115" y2="0" stroke="#0f172a" stroke-width="2" marker-end="url(#p1-arr)"/>
+              <text x="56" y="-8" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#0f766e">NaOH, EtOH/H₂O</text>
+              <text x="56" y="16" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" fill="#475569">T &lt; 20 °C (ice bath)</text>
+            </g>
+
+            <!-- (1E,4E)-Dibenzalaseton -->
+            <g transform="translate(425, 36)">
+              <!-- Left Benzene -->
+              <polygon points="28,16 48,28 48,52 28,64 8,52 8,28" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+              <line x1="28" y1="21" x2="43" y2="30" stroke="#0f172a" stroke-width="1.5"/>
+              <line x1="43" y1="49" x2="28" y2="58" stroke="#0f172a" stroke-width="1.5"/>
+              <line x1="13" y1="30" x2="13" y2="49" stroke="#0f172a" stroke-width="1.5"/>
+              <!-- Alkene 1 (trans) -->
+              <line x1="48" y1="40" x2="72" y2="28" stroke="#0f172a" stroke-width="1.8"/>
+              <line x1="72" y1="28" x2="100" y2="42" stroke="#0f172a" stroke-width="1.8"/>
+              <line x1="73" y1="33" x2="97" y2="45" stroke="#0f172a" stroke-width="1.8"/>
+              <!-- C=O center -->
+              <line x1="100" y1="42" x2="128" y2="28" stroke="#0f172a" stroke-width="1.8"/>
+              <line x1="126" y1="28" x2="126" y2="8" stroke="#0f172a" stroke-width="1.8"/>
+              <line x1="130" y1="28" x2="130" y2="8" stroke="#0f172a" stroke-width="1.8"/>
+              <text x="128" y="4" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#0f172a">O</text>
+              <!-- Alkene 2 (trans) -->
+              <line x1="128" y1="28" x2="156" y2="42" stroke="#0f172a" stroke-width="1.8"/>
+              <line x1="156" y1="42" x2="184" y2="28" stroke="#0f172a" stroke-width="1.8"/>
+              <line x1="159" y1="45" x2="183" y2="33" stroke="#0f172a" stroke-width="1.8"/>
+              <line x1="184" y1="28" x2="208" y2="40" stroke="#0f172a" stroke-width="1.8"/>
+              <!-- Right Benzene -->
+              <polygon points="228,16 248,28 248,52 228,64 208,52 208,28" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+              <line x1="228" y1="21" x2="243" y2="30" stroke="#0f172a" stroke-width="1.5"/>
+              <line x1="243" y1="49" x2="228" y2="58" stroke="#0f172a" stroke-width="1.5"/>
+              <line x1="213" y1="30" x2="213" y2="49" stroke="#0f172a" stroke-width="1.5"/>
+              <text x="128" y="84" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#b45309">(1E,4E)-Dibenzalaseton (Kristal Kuning, tl 110–112 °C)</text>
+            </g>
+            <text x="695" y="82" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#0f172a">+ 2 H₂O</text>
+
+            <!-- Divider -->
+            <line x1="15" y1="145" x2="805" y2="145" stroke="#cbd5e1" stroke-dasharray="4,4"/>
+
+            <!-- Retrosintesis -->
+            <text x="15" y="170" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#4338ca">RETROSINTESIS (DISKONEKSI 2 IKATAN C=C TERKONJUGASI)</text>
+            <rect x="20" y="185" width="225" height="58" rx="8" fill="#fef3c7" stroke="#f59e0b"/>
+            <text x="132" y="210" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#0f172a">Dibenzalaseton (TM)</text>
+            <text x="132" y="228" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#475569">Ph-CH=CH-CO-CH=CH-Ph</text>
+
+            <!-- Retrosynthetic Arrow => -->
+            <g transform="translate(260, 214)">
+              <line x1="0" y1="-3" x2="46" y2="-3" stroke="#4338ca" stroke-width="2"/>
+              <line x1="0" y1="3" x2="46" y2="3" stroke="#4338ca" stroke-width="2"/>
+              <polyline points="40,-9 52,0 40,9" fill="none" stroke="#4338ca" stroke-width="2"/>
+              <text x="26" y="-12" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#4338ca">FGI (Dehidrasi)</text>
+            </g>
+
+            <rect x="325" y="185" width="195" height="58" rx="8" fill="#eef2ff" stroke="#818cf8"/>
+            <text x="422" y="210" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">β-Hidroksiketon (Aldol)</text>
+            <text x="422" y="228" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#475569">Ph-CH(OH)-CH₂-CO-...</text>
+
+            <g transform="translate(532, 214)">
+              <line x1="0" y1="-3" x2="46" y2="-3" stroke="#4338ca" stroke-width="2"/>
+              <line x1="0" y1="3" x2="46" y2="3" stroke="#4338ca" stroke-width="2"/>
+              <polyline points="40,-9 52,0 40,9" fill="none" stroke="#4338ca" stroke-width="2"/>
+              <text x="26" y="-12" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#4338ca">2× C–C</text>
+            </g>
+
+            <rect x="598" y="185" width="202" height="58" rx="8" fill="#ecfdf5" stroke="#10b981"/>
+            <text x="699" y="210" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">2 Benzaldehida + 1 Aseton</text>
+            <text x="699" y="228" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#047857">2 PhCHO + CH₃COCH₃</text>
+          </svg>
+        </div>
+
+        <!-- Mekanisme 2 Siklus -->
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2 text-xs sm:text-sm">
+          <h4 class="font-bold text-slate-900">Mekanisme Reaksi Detail (2 Siklus Claisen–Schmidt, 8 Tahap):</h4>
+          <ol class="list-decimal list-inside space-y-1.5 text-slate-700 leading-relaxed">
+            <li><strong>Deprotonasi H-α Aseton:</strong> Ion OH<sup>−</sup> menarik proton-α dari aseton membentuk <strong>ion enolat</strong> (<span class="font-mono">CH<sub>3</sub>–C(=O)–CH<sub>2</sub><sup>−</sup> ↔ CH<sub>3</sub>–C(O<sup>−</sup>)=CH<sub>2</sub></span>) yang terstabilkan resonansi.</li>
+            <li><strong>Adisi Nukleofilik (C–C):</strong> Karbon-α nukleofilik pada ion enolat menyerang karbon karbonil elektrofilik (δ<sup>+</sup>) dari molekul benzaldehida pertama, membentuk intermediet <strong>ion alkoksida</strong>.</li>
+            <li><strong>Protonasi:</strong> Ion alkoksida mengambil proton dari H<sub>2</sub>O membentuk senyawa β-hidroksiketon (produk aldol) dan meregenerasi OH<sup>−</sup>.</li>
+            <li><strong>Dehidrasi (Eliminasi E1cb):</strong> Ion OH<sup>−</sup> menarik H-α kedua membentuk enolat lagi, lalu gugus –OH dieliminasi menghasilkan ikatan rangkap terkonjugasi <strong>benzalaseton</strong> (intermediet monokondensasi) + H<sub>2</sub>O.</li>
+            <li><strong>Siklus Kedua (Tahap 5–8):</strong> Gugus metil sisi lain pada benzalaseton (<span class="font-mono">Ph–CH=CH–CO–CH<sub>3</sub></span>) dideprotonasi lagi oleh OH<sup>−</sup> → menyerang molekul benzaldehida kedua → protonasi → dehidrasi E1cb melepaskan H<sub>2</sub>O kedua → terbentuk <strong>(1E,4E)-dibenzalaseton</strong>.</li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- Alat, Bahan & Teknik Penggunaan Alat Gelas (Kisi-Kisi Utama P1) -->
+      <div id="p1-alat" class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-5">
+        <h3 class="text-lg font-bold text-slate-900 border-b border-slate-100 pb-2">3. Peran Bahan &amp; Panduan Penggunaan Alat Gelas (Fokus Kisi-Kisi P1)</h3>
+
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+          <table class="w-full text-left text-xs sm:text-sm border-collapse">
+            <thead class="bg-slate-900 text-white">
+              <tr>
+                <th class="p-3">Bahan &amp; Jumlah</th>
+                <th class="p-3">Peran / Fungsi Kritis dalam Percobaan</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              <tr><td class="p-3 font-semibold">NaOH (3,15 g)</td><td class="p-3">Katalis basa kuat untuk mendeprotonasi H-α aseton membentuk ion enolat nukleofilik.</td></tr>
+              <tr class="bg-slate-50"><td class="p-3 font-semibold">Aquades (30 mL)</td><td class="p-3">Pelarut NaOH (polar) dan media reaksi.</td></tr>
+              <tr><td class="p-3 font-semibold">Etanol (25 mL)</td><td class="p-3"><strong>Ko-pelarut (<em>co-solvent</em>)</strong> agar benzaldehida &amp; aseton (organik) homogen dengan larutan NaOH/air; juga dipakai sebagai pelarut <strong>rekristalisasi</strong>.</td></tr>
+              <tr class="bg-slate-50"><td class="p-3 font-semibold">Benzaldehida (3,2 mL)</td><td class="p-3">Reaktan elektrofil (akseptor aldol, tanpa H-α) sekaligus <strong>pereaksi pembatas</strong>.</td></tr>
+              <tr><td class="p-3 font-semibold">Aseton (2,3 mL)</td><td class="p-3">Reaktan sumber enolat (donor aldol dengan 6 H-α).</td></tr>
+              <tr class="bg-slate-50"><td class="p-3 font-semibold">Aquades Dingin</td><td class="p-3">Mencuci endapan di corong Buchner untuk menghilangkan sisa NaOH tanpa melarutkan produk.</td></tr>
+              <tr><td class="p-3 font-semibold">n-Heksana : Etil Asetat (3:1)</td><td class="p-3">Fasa gerak (eluen) semipolar-nonpolar untuk uji kemurnian KLT.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Panduan Penggunaan Alat Gelas -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+          <div class="p-4 rounded-xl bg-teal-50/70 border border-teal-200">
+            <h4 class="font-bold text-teal-900 mb-1">1. Pipet Ukur &amp; Propipet (Bulb)</h4>
+            <p class="text-slate-700 leading-relaxed">Tekan katup <strong>A (Aspirate)</strong> untuk mengempeskan bola, tekan <strong>S (Suction)</strong> untuk menyedot cairan, tekan <strong>E (Empty)</strong> untuk mengeluarkan. Baca <strong>meniskus bawah</strong> sejajar mata (hindari paralaks); jangan meniup tetesan terakhir kecuali pipet bertanda <em>blow-out</em>.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-teal-50/70 border border-teal-200">
+            <h4 class="font-bold text-teal-900 mb-1">2. Corong Buchner &amp; Vakum</h4>
+            <p class="text-slate-700 leading-relaxed">Potong kertas saring pas menutup lubang (jangan melengkung ke dinding). Basahi dengan sedikit pelarut dingin agar menempel rapat sebelum menyalakan pompa. <strong>WAJIB lepas selang vakum dulu sebelum mematikan pompa</strong> agar tidak terjadi <em>suck-back</em>!</p>
+          </div>
+          <div class="p-4 rounded-xl bg-teal-50/70 border border-teal-200">
+            <h4 class="font-bold text-teal-900 mb-1">3. Termometer di Penangas Es</h4>
+            <p class="text-slate-700 leading-relaxed">Celupkan ujung <em>bulb</em> termometer di tengah larutan, <strong>jangan menyentuh dasar atau dinding gelas kimia</strong> agar yang terbaca adalah suhu larutan aktual (&lt;20 °C), bukan suhu es di luar gelas.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-teal-50/70 border border-teal-200">
+            <h4 class="font-bold text-teal-900 mb-1">4. Magnetic Stirrer &amp; Stir Bar</h4>
+            <p class="text-slate-700 leading-relaxed">Letakkan beaker tepat di tengah pelat, naikkan kecepatan (RPM) secara bertahap (300 rpm) agar <em>stir bar</em> tidak melompat (<em>spinning out</em>) dan memercikkan larutan basa kuat NaOH.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-teal-50/70 border border-teal-200 md:col-span-2">
+            <h4 class="font-bold text-teal-900 mb-1">5. Teknik Uji KLT yang Benar</h4>
+            <p class="text-slate-700 leading-relaxed">Gunakan <strong>pensil</strong> (bukan pulpen, karena tinta organik ikut terelusi!) untuk garis batas bawah &amp; atas. Garis batas bawah harus di atas permukaan eluen. Jenuhkan <em>chamber</em> dengan kertas saring, totolkan larutan tipis-tipis dengan pipa kapiler agar noda tidak melebar/<em>tailing</em>.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Diagram Alir & Alasan Perlakuan -->
+      <div id="p1-alir" class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-4">
+        <h3 class="text-lg font-bold text-slate-900 border-b border-slate-100 pb-2">4. Diagram Alir &amp; Alasan Tiap Perlakuan</h3>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+          <table class="w-full text-left text-xs sm:text-sm border-collapse">
+            <thead class="bg-slate-100 text-slate-800">
+              <tr>
+                <th class="p-3 w-12 text-center">No</th>
+                <th class="p-3">Tahapan Prosedur (Modul P1)</th>
+                <th class="p-3">Alasan Ilmiah Perlakuan</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              <tr><td class="p-3 text-center font-bold">1</td><td class="p-3">Larutkan <strong>3,15 g NaOH</strong> + <strong>30 mL aquades</strong> + <strong>25 mL etanol</strong> dalam penangas es (suhu &lt;20 °C).</td><td class="p-3">Pelarutan NaOH eksotermis; suhu rendah (&lt;20 °C) mencegah reaksi samping <strong>Cannizzaro</strong> dan polimerisasi.</td></tr>
+              <tr class="bg-slate-50"><td class="p-3 text-center font-bold">2</td><td class="p-3">Campur <strong>3,2 mL benzaldehida</strong> + <strong>2,3 mL aseton</strong>, lalu tambahkan <strong>½ volume (2,75 mL)</strong> tetes demi tetes sambil diaduk 15 menit.</td><td class="p-3">Penambahan 2 tahap memberi waktu terbentuknya inti kristal dan memastikan <em>benzalaseton</em> terkonversi sempurna menjadi <em>dibenzalaseton</em>.</td></tr>
+              <tr><td class="p-3 text-center font-bold">3</td><td class="p-3">Tambahkan sisa ½ volume campuran, aduk 30 menit (300 rpm, suhu &lt;20 °C).</td><td class="p-3">Menuntaskan siklus kedua Claisen–Schmidt hingga terbentuk endapan kuning melimpah.</td></tr>
+              <tr class="bg-slate-50"><td class="p-3 text-center font-bold">4</td><td class="p-3">Saring dengan <strong>corong Buchner</strong>, cuci endapan dengan <strong>aquades dingin</strong>.</td><td class="p-3">Memisahkan endapan cepat dan membilas sisa NaOH yang larut air tanpa melarutkan dibenzalaseton.</td></tr>
+              <tr><td class="p-3 text-center font-bold">5</td><td class="p-3"><strong>Rekristalisasi</strong> dengan etanol panas, dinginkan, saring, keringkan, uji titik leleh (110–112 °C) &amp; KLT (n-heksana : etil asetat = 3:1).</td><td class="p-3">Memurnikan kristal dari sisa benzaldehida/benzalaseton dan memverifikasi kemurnian produk.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Stoikiometri & KLT -->
+      <div id="p1-stoik" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-3">
+          <h3 class="text-base font-bold text-slate-900 border-b border-slate-100 pb-2">5. Perhitungan Stoikiometri P1</h3>
+          <div class="font-mono text-xs bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2 leading-relaxed">
+            <p>• <strong>Benzaldehida:</strong> 3,2 mL × 1,044 g/mL = 3,341 g</p>
+            <p class="pl-3">n = 3,341 / 106,12 = <strong>0,03148 mol</strong></p>
+            <p>• <strong>Aseton:</strong> 2,3 mL × 0,791 g/mL = 1,819 g</p>
+            <p class="pl-3">n = 1,819 / 58,08 = <strong>0,03132 mol</strong></p>
+            <p class="pt-1 border-t border-slate-200">• <strong>Rasio Reaksi (2 : 1):</strong></p>
+            <p class="pl-3">Benzaldehida: 0,03148 / 2 = <strong class="text-indigo-700">0,01574 mol (Pereaksi Pembatas!)</strong></p>
+            <p class="pl-3">Aseton: 0,03132 / 1 = 0,03132 mol (berlebih)</p>
+            <p class="pt-1 border-t border-slate-200 text-emerald-800 font-bold">
+              Massa Teoritis Dibenzalaseton (Mr = 234,29):<br/>
+              = 0,01574 mol × 234,29 g/mol = <u>3,69 gram</u>
+            </p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-3">
+          <h3 class="text-base font-bold text-slate-900 border-b border-slate-100 pb-2">6. Ilustrasi Plat KLT P1 (Silika Gel F<sub>254</sub>)</h3>
+          <div class="flex flex-col sm:flex-row items-center gap-4">
+            <svg viewBox="0 0 180 210" class="w-40 h-auto shrink-0 border border-slate-300 rounded-lg bg-emerald-50/60">
+              <line x1="15" y1="28" x2="165" y2="28" stroke="#64748b" stroke-dasharray="3,3" stroke-width="1.2"/>
+              <text x="162" y="23" text-anchor="end" font-family="Inter" font-size="8.5" fill="#475569">Batas Atas</text>
+              <line x1="15" y1="175" x2="165" y2="175" stroke="#334155" stroke-width="1.2"/>
+              <text x="162" y="187" text-anchor="end" font-family="Inter" font-size="8.5" fill="#475569">Garis Pensil</text>
+              <!-- Spot 1: Benzaldehida -->
+              <circle cx="55" cy="70" r="8" fill="#1e293b" opacity="0.85"/>
+              <text x="55" y="198" text-anchor="middle" font-family="Inter" font-size="9" font-weight="700" fill="#0f172a">Benzald.</text>
+              <!-- Spot 2: Dibenzalaseton -->
+              <circle cx="125" cy="88" r="9" fill="#ca8a04" stroke="#713f12" stroke-width="1.2"/>
+              <text x="125" y="198" text-anchor="middle" font-family="Inter" font-size="9" font-weight="700" fill="#0f172a">DBA</text>
+            </svg>
+            <div class="text-xs text-slate-700 space-y-2 leading-relaxed">
+              <p><strong>Eluen:</strong> n-Heksana : Etil asetat (3:1 v/v).</p>
+              <p><strong>Analisis Kepolaran:</strong> Kedua senyawa relatif semipolar–nonpolar. Pada silika gel polar, noda tunggal DBA (berwarna kuning / gelap di bawah UV 254 nm) yang terpisah bersih dari benzaldehida menandakan reaksi selesai dan produk murni.</p>
+              <p><strong>Titik Leleh Murni:</strong> 110–112 °C.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Prediksi Soal EAP P1 -->
+      <div id="p1-soal" class="bg-white rounded-2xl border border-indigo-200 p-6 shadow-xs space-y-4">
+        <h3 class="text-lg font-bold text-indigo-950 flex items-center gap-2">
+          <span class="px-2 py-0.5 rounded bg-indigo-600 text-white text-xs">QUIZ EAP</span>
+          Prediksi Soal EAP Percobaan 1 (Dibenzalaseton)
+        </h3>
+        <div class="space-y-3 text-sm">
+          <!-- Q1 -->
+          <div class="border border-slate-200 rounded-xl p-4">
+            <p class="font-semibold text-slate-900">1. Mengapa pada sintesis dibenzalaseton ditambahkan etanol sebagai ko-pelarut bersama aquades, dan mengapa suhu reaksi harus dijaga di bawah 20 °C?</p>
+            <button onclick="toggleAnswer(this)" class="mt-2.5 text-xs font-semibold text-indigo-700 hover:text-indigo-900 cursor-pointer">▶ Lihat Pembahasan Lengkap</button>
+            <div class="answer-box mt-2.5 pt-2.5 border-t border-slate-100 text-xs text-slate-700 leading-relaxed">
+              <strong>Etanol</strong> berfungsi sebagai ko-pelarut (<em>co-solvent</em>) karena benzaldehida dan aseton bersifat organik/kurang larut dalam air, sedangkan NaOH larut dalam air. Etanol membuat fasa reaksi menjadi homogen sehingga tumbukan molekul efektif. <strong>Suhu &lt;20 °C</strong> dijaga untuk mencegah reaksi samping seperti reaksi <em>Cannizzaro</em> pada benzaldehida, polimerisasi aldol tak terkendali, dan penguapan aseton (td 56 °C).
+            </div>
+          </div>
+          <!-- Q2 -->
+          <div class="border border-slate-200 rounded-xl p-4">
+            <p class="font-semibold text-slate-900">2. Jelaskan cara penggunaan corong Buchner dan pompa vakum yang benar! Apa yang terjadi jika pompa dimatikan sebelum selang vakum dilepas?</p>
+            <button onclick="toggleAnswer(this)" class="mt-2.5 text-xs font-semibold text-indigo-700 hover:text-indigo-900 cursor-pointer">▶ Lihat Pembahasan Lengkap</button>
+            <div class="answer-box mt-2.5 pt-2.5 border-t border-slate-100 text-xs text-slate-700 leading-relaxed">
+              Kertas saring dipotong pas menutupi lubang corong (tidak melengkung ke dinding), dibasahi sedikit pelarut dingin agar menempel rapat, lalu pompa dinyalakan dan suspensi dituang. Saat selesai, <strong>selang vakum harus dilepas terlebih dahulu sebelum pompa dimatikan</strong>; jika tidak, tekanan rendah di labu hisap akan menyedot air/oli dari pompa kembali masuk ke labu hisap (<em>suck-back</em>) dan merusak pompa/mengontaminasi filtrat.
+            </div>
+          </div>
+          <!-- Q3 -->
+          <div class="border border-slate-200 rounded-xl p-4">
+            <p class="font-semibold text-slate-900">3. Mengapa campuran benzaldehida dan aseton ditambahkan dalam 2 tahap (½ volume dulu, aduk 15 menit, baru sisanya)?</p>
+            <button onclick="toggleAnswer(this)" class="mt-2.5 text-xs font-semibold text-indigo-700 hover:text-indigo-900 cursor-pointer">▶ Lihat Pembahasan Lengkap</button>
+            <div class="answer-box mt-2.5 pt-2.5 border-t border-slate-100 text-xs text-slate-700 leading-relaxed">
+              Penambahan bertahap menjaga konsentrasi lokal tidak terlalu tinggi (mengontrol panas eksotermik), memberi waktu terbentuknya inti kristal (<em>nucleation</em>), dan memastikan intermediet <em>benzalaseton</em> bereaksi tuntas dengan molekul benzaldehida kedua membentuk <em>dibenzalaseton</em> tanpa menggumpal.
+            </div>
+          </div>
+          <!-- Q4 -->
+          <div class="border border-slate-200 rounded-xl p-4">
+            <p class="font-semibold text-slate-900">4. Bagaimana cara menggunakan pipet ukur + propipet dan termometer di penangas es yang benar?</p>
+            <button onclick="toggleAnswer(this)" class="mt-2.5 text-xs font-semibold text-indigo-700 hover:text-indigo-900 cursor-pointer">▶ Lihat Pembahasan Lengkap</button>
+            <div class="answer-box mt-2.5 pt-2.5 border-t border-slate-100 text-xs text-slate-700 leading-relaxed">
+              Pada propipet: tekan <strong>A</strong> untuk mengempeskan bola, <strong>S</strong> untuk menyedot, <strong>E</strong> untuk mengeluarkan cairan, dan baca <strong>meniskus bawah</strong> sejajar mata. Pada termometer: ujung <em>bulb</em> harus tercelup di tengah larutan dan <strong>tidak menyentuh dinding/dasar gelas</strong> agar mengukur suhu larutan aktual, bukan suhu es.
+            </div>
+          </div>
+          <!-- Q5 -->
+          <div class="border border-slate-200 rounded-xl p-4">
+            <p class="font-semibold text-slate-900">5. Tentukan pereaksi pembatas dan massa teoritis dibenzalaseton dari 3,2 mL benzaldehida (ρ = 1,044 g/mL) dan 2,3 mL aseton (ρ = 0,791 g/mL)!</p>
+            <button onclick="toggleAnswer(this)" class="mt-2.5 text-xs font-semibold text-indigo-700 hover:text-indigo-900 cursor-pointer">▶ Lihat Pembahasan Lengkap</button>
+            <div class="answer-box mt-2.5 pt-2.5 border-t border-slate-100 text-xs text-slate-700 leading-relaxed">
+              n(benzaldehida) = 0,03148 mol; n(aseton) = 0,03132 mol. Karena stoikiometri 2 benzaldehida : 1 aseton, maka 0,03148 / 2 = 0,01574 mol &lt; 0,03132 mol. Jadi <strong>benzaldehida adalah pereaksi pembatas</strong>. Massa teoritis DBA = 0,01574 × 234,29 = <strong>3,69 gram</strong>.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 2: PERCOBAAN 2 — SINTESIS BENZOIN                                 -->
+    <!-- ===================================================================== -->
+    <section id="tab-p2" class="tab-panel space-y-6">
+      <div class="bg-amber-50 border-l-4 border-amber-500 rounded-xl p-5 shadow-xs">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-amber-800 bg-amber-200/70 px-2.5 py-1 rounded-md">
+            Kisi-Kisi Resmi Aslab P2
+          </span>
+          <span class="text-xs font-semibold text-amber-900">Asisten: Hanson Salim</span>
+        </div>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Percobaan 2: Sintesis Benzoin</h2>
+        <ul class="mt-3 space-y-1 text-sm text-slate-800 list-disc list-inside">
+          <li><strong>Fokus 1:</strong> Konsep <strong>Sintesis Benzoin &amp; Kondensasi Benzoin</strong> (termasuk konsep <em>umpolung</em> dan peran KCN).</li>
+          <li><strong>Fokus 2:</strong> <strong>Gugus Fungsi Benzoin dan Analisisnya</strong> (KLT, IR, UV, uji kimia klasik, titik leleh).</li>
+          <li><strong>Fokus 3 (Tambahan):</strong> <strong>Tata Nama Senyawa (IUPAC &amp; Trivial)</strong> — WAJIB HAFAL!</li>
+        </ul>
+      </div>
+
+      <!-- Mini-TOC -->
+      <div class="no-print flex flex-wrap gap-2 text-xs">
+        <a href="#p2-teori" class="px-3 py-1.5 rounded-full bg-white border border-slate-200 hover:border-slate-400 font-medium text-slate-700">Konsep &amp; Umpolung</a>
+        <a href="#p2-tatanama" class="px-3 py-1.5 rounded-full bg-white border border-slate-200 hover:border-slate-400 font-medium text-slate-700">Tata Nama Senyawa</a>
+        <a href="#p2-struktur" class="px-3 py-1.5 rounded-full bg-white border border-slate-200 hover:border-slate-400 font-medium text-slate-700">Struktur &amp; Mekanisme</a>
+        <a href="#p2-gugus" class="px-3 py-1.5 rounded-full bg-white border border-slate-200 hover:border-slate-400 font-medium text-slate-700">Gugus Fungsi &amp; Analisis</a>
+        <a href="#p2-alir" class="px-3 py-1.5 rounded-full bg-white border border-slate-200 hover:border-slate-400 font-medium text-slate-700">Prosedur &amp; Stoikiometri</a>
+        <a href="#p2-soal" class="px-3 py-1.5 rounded-full bg-indigo-50 border border-indigo-200 hover:bg-indigo-100 font-semibold text-indigo-800">Prediksi Soal EAP (5)</a>
+      </div>
+
+      <!-- Dasar Teori -->
+      <div id="p2-teori" class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-4">
+        <h3 class="text-lg font-bold text-slate-900 border-b border-slate-100 pb-2">1. Konsep Sintesis Benzoin, Kondensasi Benzoin, &amp; Umpolung</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <h4 class="font-bold text-slate-900 mb-1">Kondensasi Benzoin vs. Sintesis Benzoin</h4>
+            <p class="text-slate-700 leading-relaxed">
+              <strong>Kondensasi Benzoin</strong> adalah nama jenis reaksi organik berupa penggabungan (dimerisasi) 2 molekul aldehida aromatik berkatalis ion sianida (CN<sup>−</sup>) atau tiamin (NHC) membentuk α-hidroksiketon. <em>Catatan penting:</em> secara historis disebut "kondensasi", tetapi sebenarnya adalah <strong>reaksi adisi 100% atom-ekonomis</strong> karena <strong>tidak melepaskan molekul kecil seperti H<sub>2</sub>O</strong>! Sedangkan <strong>Sintesis Benzoin</strong> adalah aplikasi spesifik reaksi tersebut dengan substrat 2 ekivalen benzaldehida menghasilkan benzoin.
+            </p>
+          </div>
+          <div class="p-4 rounded-xl bg-indigo-50/60 border border-indigo-200">
+            <h4 class="font-bold text-indigo-950 mb-1">Konsep Umpolung (Pembalikan Polaritas) &amp; 3 Peran KCN</h4>
+            <p class="text-slate-700 leading-relaxed">
+              Karbon karbonil normalnya elektrofil (a<sup>1</sup>, δ<sup>+</sup>). Ion <strong>CN<sup>−</sup></strong> dari KCN menjalankan 3 peran unik sekaligus: (1) <strong>Nukleofil kuat &amp; kecil</strong> yang menyerang C=O benzaldehida pertama; (2) <strong>Agen <em>umpolung</em></strong> lewat efek induksi negatif (<strong>-I</strong>) dan resonansi (<strong>-M</strong>) gugus –C≡N yang membuat H aldehida asam dan menstabilkan <strong>karbanion</strong> (d<sup>1</sup>) agar bisa menyerang benzaldehida kedua; (3) <strong>Good leaving group</strong> pada tahap akhir untuk meregenerasi katalis CN<sup>−</sup>.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabel Tata Nama Senyawa -->
+      <div id="p2-tatanama" class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-3">
+        <h3 class="text-lg font-bold text-slate-900 border-b border-slate-100 pb-2">2. Tabel Tata Nama Senyawa Wajib Hafal (Kisi-Kisi Tambahan P2)</h3>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+          <table class="w-full text-left text-xs sm:text-sm border-collapse">
+            <thead class="bg-slate-900 text-white">
+              <tr>
+                <th class="p-3">Nama Trivial / Umum</th>
+                <th class="p-3">Nama IUPAC Resmi</th>
+                <th class="p-3">Rumus &amp; Mr</th>
+                <th class="p-3">Peran / Keterangan</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              <tr class="bg-amber-50/40"><td class="p-3 font-bold">Benzoin</td><td class="p-3 font-semibold text-indigo-900">2-hidroksi-1,2-difeniletan-1-on</td><td class="p-3 font-mono">C<sub>14</sub>H<sub>12</sub>O<sub>2</sub> (212,24)</td><td class="p-3">Produk target (α-hidroksiketon, punya 1 C kiral)</td></tr>
+              <tr><td class="p-3 font-bold">Benzaldehida</td><td class="p-3">Benzenakarbaldehida</td><td class="p-3 font-mono">C<sub>7</sub>H<sub>6</sub>O (106,12)</td><td class="p-3">Starting material (2 ekivalen)</td></tr>
+              <tr class="bg-slate-50"><td class="p-3 font-bold">Mandelonitril</td><td class="p-3">2-hidroksi-2-fenilasetonitril</td><td class="p-3 font-mono">C<sub>8</sub>H<sub>7</sub>NO (133,15)</td><td class="p-3">Intermediet sianohidrin (td 170 °C)</td></tr>
+              <tr><td class="p-3 font-bold">Benzil</td><td class="p-3">1,2-difeniletana-1,2-dion</td><td class="p-3 font-mono">C<sub>14</sub>H<sub>10</sub>O<sub>2</sub> (210,23)</td><td class="p-3">Produk oksidasi benzoin (diketon)</td></tr>
+              <tr class="bg-slate-50"><td class="p-3 font-bold">Asam Benzoat</td><td class="p-3">Asam benzenakarboksilat</td><td class="p-3 font-mono">C<sub>7</sub>H<sub>6</sub>O<sub>2</sub> (122,12)</td><td class="p-3">Pengotor hasil oksidasi udara benzaldehida</td></tr>
+              <tr><td class="p-3 font-bold">Etanol / Etil Asetat / n-Heksana</td><td class="p-3">Etan-1-ol / Etil etanoat / Heksana</td><td class="p-3 font-mono">Pelarut &amp; Eluen</td><td class="p-3">Media reaksi, pencuci, &amp; eluen KLT (2:1)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- SVG Struktur, Retrosintesis & Mekanisme -->
+      <div id="p2-struktur" class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-4">
+        <h3 class="text-lg font-bold text-slate-900 border-b border-slate-100 pb-2">3. Struktur Kimia, Retrosintesis, &amp; Mekanisme 5 Tahap</h3>
+        <div class="overflow-x-auto bg-slate-50 border border-slate-200 rounded-xl p-4 flex justify-center">
+          <svg viewBox="0 0 820 245" class="w-full max-w-[820px] h-auto" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="p2-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f172a"/>
+              </marker>
+            </defs>
+            <!-- Sintesis -->
+            <text x="15" y="18" font-family="Inter" font-size="11" font-weight="700" fill="#0f766e">SINTESIS BENZOIN (ADISI / DIMERISASI)</text>
+            <text x="20" y="75" font-family="Inter" font-size="16" font-weight="700" fill="#0f172a">2</text>
+            <g transform="translate(36, 34)">
+              <polygon points="28,12 48,24 48,48 28,60 8,48 8,24" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+              <circle cx="28" cy="36" r="13" fill="none" stroke="#0f172a" stroke-width="1.5"/>
+              <line x1="48" y1="36" x2="72" y2="36" stroke="#0f172a" stroke-width="1.8"/>
+              <line x1="70" y1="36" x2="70" y2="16" stroke="#0f172a" stroke-width="1.8"/>
+              <line x1="74" y1="36" x2="74" y2="16" stroke="#0f172a" stroke-width="1.8"/>
+              <text x="72" y="12" text-anchor="middle" font-family="Inter" font-size="12" font-weight="700">O</text>
+              <line x1="72" y1="36" x2="90" y2="46" stroke="#0f172a" stroke-width="1.8"/>
+              <text x="93" y="51" font-family="Inter" font-size="12" font-weight="700">H</text>
+              <text x="48" y="80" text-anchor="middle" font-family="Inter" font-size="11" font-weight="600" fill="#334155">Benzaldehida</text>
+            </g>
+
+            <g transform="translate(160, 70)">
+              <line x1="0" y1="0" x2="125" y2="0" stroke="#0f172a" stroke-width="2" marker-end="url(#p2-arr)"/>
+              <text x="60" y="-8" text-anchor="middle" font-family="Inter" font-size="11" font-weight="700" fill="#0f766e">KCN (katalis)</text>
+              <text x="60" y="15" text-anchor="middle" font-family="Inter" font-size="10.5" fill="#475569">EtOH / H₂O, Refluks</text>
+            </g>
+
+            <!-- Benzoin Product -->
+            <g transform="translate(305, 28)">
+              <polygon points="28,18 48,30 48,54 28,66 8,54 8,30" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+              <circle cx="28" cy="42" r="13" fill="none" stroke="#0f172a" stroke-width="1.5"/>
+              <!-- C*H(OH) -->
+              <line x1="48" y1="42" x2="78" y2="42" stroke="#0f172a" stroke-width="1.8"/>
+              <text x="78" y="34" text-anchor="middle" font-family="Inter" font-size="10" font-weight="700" fill="#dc2626">*</text>
+              <line x1="78" y1="42" x2="78" y2="66" stroke="#0f172a" stroke-width="1.8"/>
+              <text x="78" y="79" text-anchor="middle" font-family="Inter" font-size="12" font-weight="700" fill="#0284c7">OH</text>
+              <!-- C-C bond to C=O -->
+              <line x1="78" y1="42" x2="118" y2="42" stroke="#0f172a" stroke-width="1.8"/>
+              <line x1="98" y1="24" x2="98" y2="60" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="3,3"/>
+              <!-- C=O -->
+              <line x1="116" y1="42" x2="116" y2="20" stroke="#0f172a" stroke-width="1.8"/>
+              <line x1="120" y1="42" x2="120" y2="20" stroke="#0f172a" stroke-width="1.8"/>
+              <text x="118" y="15" text-anchor="middle" font-family="Inter" font-size="12" font-weight="700" fill="#b45309">O</text>
+              <!-- Right Benzene -->
+              <line x1="118" y1="42" x2="148" y2="42" stroke="#0f172a" stroke-width="1.8"/>
+              <polygon points="168,18 188,30 188,54 168,66 148,54 148,30" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+              <circle cx="168" cy="42" r="13" fill="none" stroke="#0f172a" stroke-width="1.5"/>
+              <text x="98" y="98" text-anchor="middle" font-family="Inter" font-size="11.5" font-weight="700" fill="#0f172a">Benzoin (2-hidroksi-1,2-difeniletan-1-on)</text>
+            </g>
+
+            <!-- Karbanion Resonansi Box -->
+            <rect x="525" y="22" width="280" height="96" rx="10" fill="#eef2ff" stroke="#818cf8"/>
+            <text x="665" y="42" text-anchor="middle" font-family="Inter" font-size="11" font-weight="700" fill="#3730a3">Intermediet Karbanion Umpolung (-I &amp; -M)</text>
+            <text x="665" y="68" text-anchor="middle" font-family="JetBrains Mono" font-size="11.5" font-weight="700" fill="#0f172a">Ph–C⁻(OH)–C≡N  ↔  Ph–C(OH)=C=N⁻</text>
+            <text x="665" y="90" text-anchor="middle" font-family="Inter" font-size="10" fill="#475569">Muatan negatif distabilkan oleh gugus –C≡N</text>
+            <text x="665" y="105" text-anchor="middle" font-family="Inter" font-size="10" fill="#475569">sehingga C karbonil berubah jadi nukleofil (d¹)</text>
+
+            <!-- Retrosintesis -->
+            <line x1="15" y1="142" x2="805" y2="142" stroke="#cbd5e1" stroke-dasharray="4,4"/>
+            <text x="15" y="164" font-family="Inter" font-size="11" font-weight="700" fill="#4338ca">RETROSINTESIS BENZOIN (DISKONEKSI C–C)</text>
+            <rect x="20" y="178" width="180" height="50" rx="8" fill="#fef3c7" stroke="#f59e0b"/>
+            <text x="110" y="200" text-anchor="middle" font-family="Inter" font-size="11.5" font-weight="700">Benzoin (TM)</text>
+            <text x="110" y="216" text-anchor="middle" font-family="JetBrains Mono" font-size="10">Ph-CH(OH)-CO-Ph</text>
+
+            <text x="225" y="208" font-family="Inter" font-size="18" font-weight="700" fill="#4338ca">⇒</text>
+
+            <rect x="260" y="178" width="245" height="50" rx="8" fill="#eef2ff" stroke="#818cf8"/>
+            <text x="382" y="200" text-anchor="middle" font-family="Inter" font-size="11" font-weight="700">Sinton a¹ + Sinton d¹ (Umpolung)</text>
+            <text x="382" y="216" text-anchor="middle" font-family="JetBrains Mono" font-size="10">[Ph–CH⁺=O]  +  [Ph–C⁻=O]</text>
+
+            <text x="530" y="208" font-family="Inter" font-size="18" font-weight="700" fill="#0f766e">→</text>
+
+            <rect x="565" y="178" width="235" height="50" rx="8" fill="#ecfdf5" stroke="#10b981"/>
+            <text x="682" y="200" text-anchor="middle" font-family="Inter" font-size="11.5" font-weight="700">2 Benzaldehida + Katalis KCN</text>
+            <text x="682" y="216" text-anchor="middle" font-family="JetBrains Mono" font-size="10">2 PhCHO + CN⁻</text>
+          </svg>
+        </div>
+
+        <ol class="list-decimal list-inside text-xs sm:text-sm text-slate-700 space-y-1.5 bg-slate-50 p-4 rounded-xl border border-slate-200">
+          <li><strong>Ionisasi Katalis:</strong> KCN → K<sup>+</sup> + CN<sup>−</sup>.</li>
+          <li><strong>Adisi Nukleofilik 1:</strong> CN<sup>−</sup> menyerang C karbonil benzaldehida pertama membentuk intermediet alkoksida / <em>mandelonitril</em>.</li>
+          <li><strong>Transfer Proton (<em>Umpolung</em>):</strong> Gugus –CN (-I, -M) membuat H aldehida sangat asam; proton berpindah ke O<sup>−</sup> membentuk <strong>karbanion terstabilkan resonansi</strong> (<span class="font-mono">Ph–C<sup>−</sup>(OH)–CN</span>).</li>
+          <li><strong>Serangan Nukleofilik ke Benzaldehida 2:</strong> Karbanion menyerang C karbonil molekul benzaldehida kedua, membentuk ikatan <strong>C–C baru</strong>.</li>
+          <li><strong>Transfer Proton &amp; Eliminasi CN<sup>−</sup>:</strong> Proton berpindah ke alkoksida baru, lalu ion CN<sup>−</sup> lepas sebagai <em>good leaving group</em> membentuk ikatan C=O keton → produk <strong>Benzoin</strong> + regenerasi CN<sup>−</sup>.</li>
+        </ol>
+      </div>
+
+      <!-- Gugus Fungsi & Analisis -->
+      <div id="p2-gugus" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-3 text-xs sm:text-sm">
+          <h3 class="text-base font-bold text-slate-900 border-b border-slate-100 pb-2">4. Gugus Fungsi Benzoin &amp; Analisisnya (Kisi-Kisi P2)</h3>
+          <ul class="space-y-2 text-slate-700 list-disc list-inside leading-relaxed">
+            <li><strong>Gugus Fungsi Utama:</strong> Karbonil <strong>keton (C=O)</strong>, <strong>alkohol sekunder (–OH)</strong> pada posisi α (α-hidroksiketon/asiloin), 2 cincin <strong>fenil</strong>, dan 1 <strong>atom C kiral</strong>.</li>
+            <li><strong>Titik Leleh:</strong> <strong>134–137 °C</strong> (kristal putih kekuningan).</li>
+            <li><strong>Spektroskopi FTIR:</strong> Pita lebar <strong>O–H stretching (~3410 cm<sup>−1</sup>)</strong>, pita tajam <strong>C=O keton terkonjugasi (~1680 cm<sup>−1</sup>)</strong>, C=C aromatik (~1600 &amp; 1450 cm<sup>−1</sup>), dan C–O alkohol sekunder (~1090 cm<sup>−1</sup>).</li>
+            <li><strong>Uji Kimia Klasik:</strong> Positif <strong>2,4-DNP</strong> (keton → endapan oranye); Positif <strong>Fehling/Tollens</strong> (unik untuk α-hidroksiketon, teroksidasi jadi <em>benzil</em>!); Negatif <strong>FeCl<sub>3</sub></strong> (karena –OH alifatik, bukan fenol).</li>
+          </ul>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-3">
+          <h3 class="text-base font-bold text-slate-900 border-b border-slate-100 pb-2">5. Profil KLT Benzoin vs. Benzaldehida</h3>
+          <div class="flex flex-col sm:flex-row items-center gap-4">
+            <svg viewBox="0 0 180 210" class="w-40 h-auto shrink-0 border border-slate-300 rounded-lg bg-emerald-50/60">
+              <line x1="15" y1="28" x2="165" y2="28" stroke="#64748b" stroke-dasharray="3,3" stroke-width="1.2"/>
+              <line x1="15" y1="175" x2="165" y2="175" stroke="#334155" stroke-width="1.2"/>
+              <!-- Benzaldehida Rf ~0.88 -->
+              <circle cx="55" cy="46" r="8" fill="#1e293b" opacity="0.85"/>
+              <text x="55" y="196" text-anchor="middle" font-family="Inter" font-size="9" font-weight="700">Benzald.</text>
+              <text x="55" y="39" text-anchor="middle" font-family="JetBrains Mono" font-size="8" fill="#0f172a">Rf ~0,88</text>
+              <!-- Benzoin Rf ~0.74 -->
+              <circle cx="125" cy="68" r="8" fill="#0f766e" opacity="0.9"/>
+              <text x="125" y="196" text-anchor="middle" font-family="Inter" font-size="9" font-weight="700">Benzoin</text>
+              <text x="125" y="88" text-anchor="middle" font-family="JetBrains Mono" font-size="8" fill="#0f766e">Rf ~0,74</text>
+            </svg>
+            <div class="text-xs text-slate-700 space-y-2 leading-relaxed">
+              <p><strong>Eluen:</strong> n-Heksana : Etil asetat = <strong>2 : 1</strong> (plat Silika Gel F<sub>254</sub>, UV 254 nm).</p>
+              <p><strong>Alasan Urutan R<sub>f</sub>:</strong> Benzoin memiliki gugus <strong>–OH</strong> dan <strong>C=O</strong> yang membentuk ikatan hidrogen kuat dengan silika gel (lebih polar) sehingga tertahan lebih kuat → <strong>R<sub>f</sub> Benzoin &lt; R<sub>f</sub> Benzaldehida</strong>.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Prosedur, Stoikiometri & Titik Kritis -->
+      <div id="p2-alir" class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-4 text-xs sm:text-sm">
+        <h3 class="text-lg font-bold text-slate-900 border-b border-slate-100 pb-2">6. Prosedur Ringkas, Stoikiometri, &amp; Titik Kritis</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2">
+            <h4 class="font-bold text-slate-900">Alur Prosedur Modul P2:</h4>
+            <p class="text-slate-700 leading-relaxed">
+              <strong>Campuran A:</strong> 1,675 g KCN + 12,5 mL aquades (labu alas bulat). <strong>Campuran B:</strong> 11,9 mL benzaldehida + 16,3 mL etanol 95%. Campur A + B → <strong>Refluks 30–45 menit (70–80 °C)</strong> → dinginkan di <em>ice bath</em> → saring kristal → cuci dengan <strong>etanol panas</strong> (melarutkan pengotor sisa benzaldehida) → keringkan → uji KLT (2:1).
+            </p>
+            <div class="p-3 bg-red-50 border border-red-200 rounded-lg text-xs text-red-900">
+              <strong>⚠️ Titik Kritis KCN:</strong> KCN sangat toksik! <strong>DILARANG KERAS</strong> mencampur KCN dengan asam karena menghasilkan gas mematikan <strong>HCN</strong>! Juga pastikan benzaldehida bebas pengotor asam benzoat.
+            </div>
+          </div>
+          <div class="font-mono text-xs bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-1.5">
+            <p class="font-sans font-bold text-sm text-slate-900 mb-2">Stoikiometri P2:</p>
+            <p>• Benzaldehida: 11,9 mL × 1,044 = 12,424 g</p>
+            <p class="pl-3">n = 12,424 / 106,12 = <strong>0,1171 mol</strong></p>
+            <p>• KCN: 1,675 g / 65,12 = 0,0257 mol (katalis)</p>
+            <p>• Rasio: 2 mol Benzaldehida → 1 mol Benzoin</p>
+            <p class="pl-3">n(benzoin) = 0,1171 / 2 = <strong>0,05854 mol</strong></p>
+            <p class="pt-2 border-t border-slate-200 text-emerald-800 font-bold">
+              Massa Teoritis Benzoin (Mr = 212,24):<br/>
+              = 0,05854 × 212,24 = <u>12,42 gram</u>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Prediksi Soal P2 -->
+      <div id="p2-soal" class="bg-white rounded-2xl border border-indigo-200 p-6 shadow-xs space-y-3 text-sm">
+        <h3 class="text-lg font-bold text-indigo-950 flex items-center gap-2">
+          <span class="px-2 py-0.5 rounded bg-indigo-600 text-white text-xs">QUIZ EAP</span>
+          Prediksi Soal EAP Percobaan 2 (Benzoin)
+        </h3>
+        <div class="border border-slate-200 rounded-xl p-4">
+          <p class="font-semibold">1. Jelaskan perbedaan konsep Kondensasi Benzoin dengan Sintesis Benzoin, dan mengapa secara teknis kondensasi benzoin sebenarnya adalah reaksi adisi!</p>
+          <button onclick="toggleAnswer(this)" class="mt-2 text-xs font-semibold text-indigo-700 cursor-pointer">▶ Lihat Pembahasan Lengkap</button>
+          <div class="answer-box mt-2 pt-2 border-t border-slate-100 text-xs text-slate-700">Kondensasi benzoin adalah jenis reaksi penggabungan 2 aldehida aromatik berkatalis CN<sup>−</sup>/NHC membentuk α-hidroksiketon, sedangkan sintesis benzoin adalah penerapannya khusus pada benzaldehida. Disebut reaksi adisi/dimerisasi 100% atom-ekonomis karena <strong>tidak ada molekul kecil (seperti H<sub>2</sub>O) yang dilepaskan</strong>.</div>
+        </div>
+        <div class="border border-slate-200 rounded-xl p-4">
+          <p class="font-semibold">2. Mengapa ion CN<sup>−</sup> dapat berperan sebagai katalis dalam kondensasi benzoin, sedangkan ion OH<sup>−</sup> tidak bisa?</p>
+          <button onclick="toggleAnswer(this)" class="mt-2 text-xs font-semibold text-indigo-700 cursor-pointer">▶ Lihat Pembahasan Lengkap</button>
+          <div class="answer-box mt-2 pt-2 border-t border-slate-100 text-xs text-slate-700">CN<sup>−</sup> memiliki 3 syarat mutlak: (1) nukleofil kuat, (2) gugus –C≡N memiliki efek <strong>-I dan -M</strong> untuk menstabilkan karbanion (<em>umpolung</em>), dan (3) <em>good leaving group</em>. Ion OH<sup>−</sup> tidak punya ikatan π terkonjugasi untuk menstabilkan karbanion lewat resonansi (malah memicu reaksi Cannizzaro).</div>
+        </div>
+        <div class="border border-slate-200 rounded-xl p-4">
+          <p class="font-semibold">3. Sebutkan nama IUPAC dari: (a) Benzoin, (b) Mandelonitril, (c) Benzil, dan sebutkan gugus fungsi utama benzoin!</p>
+          <button onclick="toggleAnswer(this)" class="mt-2 text-xs font-semibold text-indigo-700 cursor-pointer">▶ Lihat Pembahasan Lengkap</button>
+          <div class="answer-box mt-2 pt-2 border-t border-slate-100 text-xs text-slate-700">(a) <strong>2-hidroksi-1,2-difeniletan-1-on</strong>; (b) <strong>2-hidroksi-2-fenilasetonitril</strong>; (c) <strong>1,2-difeniletana-1,2-dion</strong>. Gugus fungsi benzoin: karbonil keton (C=O), hidroksil alkohol sekunder (–OH) pada posisi α, dan 2 cincin aromatik fenil.</div>
+        </div>
+        <div class="border border-slate-200 rounded-xl p-4">
+          <p class="font-semibold">4. Bagaimana cara membedakan benzoin dari benzaldehida menggunakan KLT dan FTIR?</p>
+          <button onclick="toggleAnswer(this)" class="mt-2 text-xs font-semibold text-indigo-700 cursor-pointer">▶ Lihat Pembahasan Lengkap</button>
+          <div class="answer-box mt-2 pt-2 border-t border-slate-100 text-xs text-slate-700"><strong>KLT (n-heksana:etil asetat 2:1):</strong> Benzoin lebih polar (punya –OH) sehingga tertahan lebih kuat di silika gel (R<sub>f</sub> benzoin &lt; R<sub>f</sub> benzaldehida). <strong>FTIR:</strong> Benzoin memunculkan pita lebar O–H (~3410 cm<sup>−1</sup>) dan C=O keton (~1680 cm<sup>−1</sup>), sedangkan pita C–H aldehida (~2720 &amp; 2820 cm<sup>−1</sup>) hilang.</div>
+        </div>
+        <div class="border border-slate-200 rounded-xl p-4">
+          <p class="font-semibold">5. Mengapa reaksi dilakukan dengan metode refluks dan mengapa benzaldehida yang sudah teroksidasi udara dapat menurunkan rendemen?</p>
+          <button onclick="toggleAnswer(this)" class="mt-2 text-xs font-semibold text-indigo-700 cursor-pointer">▶ Lihat Pembahasan Lengkap</button>
+          <div class="answer-box mt-2 pt-2 border-t border-slate-100 text-xs text-slate-700">Refluks menjaga pelarut etanol &amp; benzaldehida tidak menguap saat pemanasan. Benzaldehida yang teroksidasi membentuk <strong>asam benzoat</strong>; asam ini akan bereaksi dengan KCN membentuk gas toksik <strong>HCN</strong> sehingga katalis CN<sup>−</sup> habis dan rendemen anjlok.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 3: PERCOBAAN 3 — SINTESIS ASPIRIN                                 -->
+    <!-- ===================================================================== -->
+    <section id="tab-p3" class="tab-panel space-y-6">
+      <div class="bg-amber-50 border-l-4 border-amber-500 rounded-xl p-5 shadow-xs">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-amber-800 bg-amber-200/70 px-2.5 py-1 rounded-md">
+            Kisi-Kisi Resmi Aslab P3
+          </span>
+          <span class="text-xs font-semibold text-amber-900">Asisten: Syifaul Qolbi</span>
+        </div>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Percobaan 3: Sintesis Aspirin (Asam Asetilsalisilat)</h2>
+        <ul class="mt-3 space-y-1 text-sm text-slate-800 list-disc list-inside">
+          <li><strong>Fokus 1:</strong> Minimal <strong>ingat struktur</strong> Asam Salisilat, Anhidrida Asam (Anhidrida Asetat), dan Aspirin.</li>
+          <li><strong>Fokus 2:</strong> Pahami <strong>Retrosintesis</strong> dan <strong>Sifat Intramolekul</strong> asam salisilat.</li>
+          <li><strong>Fokus 3:</strong> Pahami <strong>Uji FeCl<sub>3</sub></strong> (mekanisme kompleks ungu vs aspirin murni).</li>
+        </ul>
+      </div>
+
+      <!-- KOREKSI FATAL MODUL -->
+      <div class="bg-red-50 border-2 border-red-300 rounded-2xl p-5 shadow-xs">
+        <h3 class="text-sm sm:text-base font-extrabold text-red-900 mb-2">🚨 KOREKSI FATAL MODUL (WAJIB HAFAL UNTUK EAP!)</h3>
+        <p class="text-xs sm:text-sm text-red-950 leading-relaxed mb-3">
+          Di modul tertulis keliru <em>"asam asetat anhidrat"</em>. Istilah yang BENAR adalah <strong>"asam asetat anhidrida" / "anhidrida asam" / "anhidrida asetat"</strong>.
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+          <div class="bg-white p-3.5 rounded-xl border border-red-200">
+            <p class="font-bold text-slate-900 mb-1">✅ Anhidrida Asam (Acetic Anhydride)</p>
+            <p class="text-slate-700">Salah satu <strong>turunan asam karboksilat</strong> (<span class="font-mono">R–CO–O–CO–R</span>) yang sangat reaktif (urutan reaktivitas: <strong>Asil Halida &gt; Anhidrida Asam &gt; Ester ≈ Asam Karboksilat &gt; Amida</strong>).</p>
+          </div>
+          <div class="bg-white p-3.5 rounded-xl border border-red-200">
+            <p class="font-bold text-slate-900 mb-1">❌ Anhidrat (Anhydrous)</p>
+            <p class="text-slate-700">Senyawa garam atau pelarut yang <strong>tidak mengandung molekul air (H<sub>2</sub>O)</strong> (contoh: Na<sub>2</sub>SO<sub>4</sub> anhidrat, CuSO<sub>4</sub> anhidrat sebagai agen pengering).</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mini-TOC -->
+      <div class="no-print flex flex-wrap gap-2 text-xs">
+        <a href="#p3-teori" class="px-3 py-1.5 rounded-full bg-white border border-slate-200 font-medium text-slate-700">Teori &amp; Sifat Intramolekul</a>
+        <a href="#p3-struktur" class="px-3 py-1.5 rounded-full bg-white border border-slate-200 font-medium text-slate-700">Struktur &amp; Mekanisme</a>
+        <a href="#p3-fecl3" class="px-3 py-1.5 rounded-full bg-white border border-slate-200 font-medium text-slate-700">Uji FeCl₃ &amp; KLT</a>
+        <a href="#p3-alir" class="px-3 py-1.5 rounded-full bg-white border border-slate-200 font-medium text-slate-700">Prosedur &amp; Stoikiometri</a>
+        <a href="#p3-soal" class="px-3 py-1.5 rounded-full bg-indigo-50 border border-indigo-200 font-semibold text-indigo-800">Prediksi Soal EAP (5)</a>
+      </div>
+
+      <!-- Dasar Teori & Sifat Intramolekul -->
+      <div id="p3-teori" class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-4 text-xs sm:text-sm">
+        <h3 class="text-lg font-bold text-slate-900 border-b border-slate-100 pb-2">1. Dasar Teori &amp; Sifat Intramolekul Asam Salisilat</h3>
+        <p class="text-slate-700 leading-relaxed">
+          Sintesis aspirin adalah reaksi <strong>O-Asetilasi (Esterifikasi Fenol)</strong> antara gugus –OH fenolik asam salisilat dengan <strong>anhidrida asetat</strong> berkatalis asam kuat (<strong>H<sub>2</sub>SO<sub>4</sub> pekat</strong>). Anhidrida asetat dipilih dibanding asam asetat glasial karena fenol adalah nukleofil lemah (PEB terdelokalisasi ke cincin benzena) dan reaksi dengan anhidrida asetat berjalan searah tanpa menghasilkan air yang dapat menghidrolisis ester kembali.
+        </p>
+        <div class="bg-teal-50/70 border border-teal-200 rounded-xl p-4 space-y-2">
+          <h4 class="font-bold text-teal-950">Sifat Intramolekul Asam Salisilat (Posisi Orto 1,2):</h4>
+          <ul class="list-disc list-inside space-y-1 text-slate-700">
+            <li>Gugus –OH dan –COOH pada posisi <em>orto</em> membentuk <strong>ikatan hidrogen intramolekul</strong> (cincin 6-anggota semu).</li>
+            <li><strong>Keasaman lebih tinggi (pK<sub>a1</sub> = 2,97)</strong> dibanding asam benzoat (pK<sub>a</sub> = 4,20) dan isomer <em>meta/para</em>, karena anion salisilat hasil deprotonasi distabilkan oleh ikatan H intramolekul!</li>
+            <li>Menurunkan nukleofilisitas gugus –OH fenolik sehingga <strong>mutlak membutuhkan katalis asam (H<sub>2</sub>SO<sub>4</sub>)</strong> untuk mengaktifkan karbonil anhidrida asetat.</li>
+            <li>Memengaruhi titik leleh: Asam salisilat (tl <strong>159 °C</strong>) &gt; Aspirin (tl <strong>135–136 °C</strong>) karena ikatan H fenol hilang setelah terasetilasi.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- SVG Struktur, Retrosintesis & Mekanisme -->
+      <div id="p3-struktur" class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-4">
+        <h3 class="text-lg font-bold text-slate-900 border-b border-slate-100 pb-2">2. Struktur Wajib Hafal, Retrosintesis, &amp; Mekanisme 4 Tahap</h3>
+        <div class="overflow-x-auto bg-slate-50 border border-slate-200 rounded-xl p-4 flex justify-center">
+          <svg viewBox="0 0 820 220" class="w-full max-w-[820px] h-auto" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="p3-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f172a"/>
+              </marker>
+            </defs>
+            <!-- Asam Salisilat dengan Ikatan H Intramolekul -->
+            <g transform="translate(20, 26)">
+              <polygon points="35,24 58,37 58,63 35,76 12,63 12,37" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+              <circle cx="35" cy="50" r="14" fill="none" stroke="#0f172a" stroke-width="1.5"/>
+              <!-- COOH top -->
+              <line x1="35" y1="24" x2="35" y2="6" stroke="#0f172a" stroke-width="1.8"/>
+              <text x="35" y="2" text-anchor="middle" font-family="Inter" font-size="11.5" font-weight="700">COOH</text>
+              <!-- OH ortho -->
+              <line x1="58" y1="37" x2="82" y2="28" stroke="#0f172a" stroke-width="1.8"/>
+              <text x="86" y="31" font-family="Inter" font-size="11.5" font-weight="700" fill="#dc2626">OH</text>
+              <!-- Dashed H-bond -->
+              <path d="M 55,2 Q 82,4 88,18" fill="none" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="3,2"/>
+              <text x="96" y="10" font-family="Inter" font-size="9" font-weight="700" fill="#0284c7">Ikatan H</text>
+              <text x="50" y="96" text-anchor="middle" font-family="Inter" font-size="11" font-weight="700">Asam Salisilat</text>
+              <text x="50" y="110" text-anchor="middle" font-family="Inter" font-size="9.5" fill="#475569">Asam 2-hidroksibenzoat</text>
+            </g>
+
+            <text x="160" y="76" font-family="Inter" font-size="18" font-weight="700">+</text>
+
+            <!-- Anhidrida Asetat -->
+            <g transform="translate(182, 34)">
+              <text x="4" y="48" font-family="Inter" font-size="11.5" font-weight="700">H₃C</text>
+              <line x1="32" y1="42" x2="48" y2="34" stroke="#0f172a" stroke-width="1.8"/>
+              <line x1="46" y1="34" x2="46" y2="16" stroke="#0f172a" stroke-width="1.8"/>
+              <line x1="50" y1="34" x2="50" y2="16" stroke="#0f172a" stroke-width="1.8"/>
+              <text x="48" y="12" text-anchor="middle" font-family="Inter" font-size="11.5" font-weight="700">O</text>
+              <line x1="48" y1="34" x2="68" y2="44" stroke="#0f172a" stroke-width="1.8"/>
+              <text x="72" y="48" font-family="Inter" font-size="11.5" font-weight="700">O</text>
+              <line x1="84" y1="44" x2="104" y2="34" stroke="#0f172a" stroke-width="1.8"/>
+              <line x1="102" y1="34" x2="102" y2="16" stroke="#0f172a" stroke-width="1.8"/>
+              <line x1="106" y1="34" x2="106" y2="16" stroke="#0f172a" stroke-width="1.8"/>
+              <text x="104" y="12" text-anchor="middle" font-family="Inter" font-size="11.5" font-weight="700">O</text>
+              <line x1="104" y1="34" x2="122" y2="44" stroke="#0f172a" stroke-width="1.8"/>
+              <text x="125" y="48" font-family="Inter" font-size="11.5" font-weight="700">CH₃</text>
+              <text x="76" y="88" text-anchor="middle" font-family="Inter" font-size="11" font-weight="700">Anhidrida Asetat</text>
+              <text x="76" y="102" text-anchor="middle" font-family="Inter" font-size="9.5" fill="#475569">(Anhidrida Asam)</text>
+            </g>
+
+            <!-- Panah -->
+            <g transform="translate(345, 72)">
+              <line x1="0" y1="0" x2="95" y2="0" stroke="#0f172a" stroke-width="2" marker-end="url(#p3-arr)"/>
+              <text x="46" y="-8" text-anchor="middle" font-family="Inter" font-size="10.5" font-weight="700" fill="#0f766e">H₂SO₄ pekat</text>
+              <text x="46" y="15" text-anchor="middle" font-family="Inter" font-size="10" fill="#475569">45–50 °C</text>
+            </g>
+
+            <!-- Aspirin -->
+            <g transform="translate(460, 26)">
+              <polygon points="35,24 58,37 58,63 35,76 12,63 12,37" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+              <circle cx="35" cy="50" r="14" fill="none" stroke="#0f172a" stroke-width="1.5"/>
+              <line x1="35" y1="24" x2="35" y2="6" stroke="#0f172a" stroke-width="1.8"/>
+              <text x="35" y="2" text-anchor="middle" font-family="Inter" font-size="11.5" font-weight="700">COOH</text>
+              <!-- Ester -OCOCH3 -->
+              <line x1="58" y1="37" x2="78" y2="37" stroke="#0f172a" stroke-width="1.8"/>
+              <text x="82" y="41" font-family="Inter" font-size="11.5" font-weight="700" fill="#0f766e">O</text>
+              <line x1="94" y1="37" x2="114" y2="37" stroke="#0f172a" stroke-width="1.8"/>
+              <line x1="104" y1="22" x2="104" y2="52" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="3,2"/>
+              <line x1="112" y1="37" x2="112" y2="18" stroke="#0f172a" stroke-width="1.8"/>
+              <line x1="116" y1="37" x2="116" y2="18" stroke="#0f172a" stroke-width="1.8"/>
+              <text x="114" y="14" text-anchor="middle" font-family="Inter" font-size="11.5" font-weight="700">O</text>
+              <line x1="114" y1="37" x2="136" y2="48" stroke="#0f172a" stroke-width="1.8"/>
+              <text x="139" y="53" font-family="Inter" font-size="11.5" font-weight="700">CH₃</text>
+              <text x="78" y="96" text-anchor="middle" font-family="Inter" font-size="11" font-weight="700" fill="#0f766e">Aspirin (tl 135–136 °C)</text>
+              <text x="78" y="110" text-anchor="middle" font-family="Inter" font-size="9.5" fill="#475569">Asam 2-asetoksibenzoat</text>
+            </g>
+
+            <text x="645" y="76" font-family="Inter" font-size="13" font-weight="700">+ CH₃COOH</text>
+
+            <!-- Retrosintesis Bar -->
+            <rect x="20" y="158" width="780" height="48" rx="8" fill="#eef2ff" stroke="#818cf8"/>
+            <text x="410" y="178" text-anchor="middle" font-family="Inter" font-size="11" font-weight="700" fill="#3730a3">RETROSINTESIS: Diskoneksi Ikatan C–O Ester (garis merah putus-putus)</text>
+            <text x="410" y="196" text-anchor="middle" font-family="JetBrains Mono" font-size="10.5" fill="#0f172a">Aspirin (TM) ⇒ [o-(⁻O)C₆H₄COOH] (SM: Asam Salisilat) + [CH₃C⁺=O] (SM: Anhidrida Asetat)</text>
+          </svg>
+        </div>
+
+        <ol class="list-decimal list-inside text-xs sm:text-sm text-slate-700 space-y-1 bg-slate-50 p-4 rounded-xl border border-slate-200">
+          <li><strong>Protonasi Karbonil:</strong> H<sup>+</sup> dari H<sub>2</sub>SO<sub>4</sub> memprotonasi O karbonil anhidrida asetat → elektrofil sangat kuat.</li>
+          <li><strong>Adisi Nukleofilik:</strong> PEB gugus –OH fenol asam salisilat menyerang C karbonil terprotonasi → <em>Intermediet Tetrahedral I</em>.</li>
+          <li><strong>Transfer Proton:</strong> Proton berpindah ke O jembatan anhidrida → <em>Intermediet Tetrahedral II</em>.</li>
+          <li><strong>Eliminasi &amp; Regenerasi:</strong> Pelepasan CH<sub>3</sub>COOH sebagai <em>leaving group</em> + deprotonasi menghasilkan <strong>Aspirin</strong> dan meregenerasi H<sup>+</sup>.</li>
+        </ol>
+      </div>
+
+      <!-- Uji FeCl3 & KLT -->
+      <div id="p3-fecl3" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-white rounded-2xl border border-purple-200 p-6 shadow-xs space-y-3">
+          <h3 class="text-base font-bold text-purple-950 border-b border-purple-100 pb-2">3. Uji Kualitatif FeCl<sub>3</sub> (Kisi-Kisi Tambahan P3!)</h3>
+          <p class="text-xs text-slate-700 leading-relaxed">
+            Spesifik mendeteksi <strong>gugus fenol bebas (–OH aromatik)</strong>. Asam salisilat + Fe<sup>3+</sup> (pH &lt; 4) membentuk <strong>kompleks khelat bidentat 1:1 [Fe(III)(salisilat)]<sup>+</sup></strong> (log K<sub>st</sub> = 16,4) yang menyerap sinar tampak via transisi <strong>LMCT pada λ<sub>max</sub> = 525 nm</strong> → berwarna <strong>ungu pekat</strong>.
+          </p>
+          <div class="space-y-1.5 text-xs">
+            <div class="flex items-center justify-between p-2.5 rounded-lg bg-purple-100 text-purple-950 font-semibold">
+              <span>Standar Asam Salisilat + FeCl<sub>3</sub></span>
+              <span>Ungu Pekat (+) — Fenol bebas</span>
+            </div>
+            <div class="flex items-center justify-between p-2.5 rounded-lg bg-purple-50 text-purple-900 font-medium">
+              <span>Crude Aspirin + FeCl<sub>3</sub></span>
+              <span>Ungu Muda (+ lemah) — Belum murni</span>
+            </div>
+            <div class="flex items-center justify-between p-2.5 rounded-lg bg-amber-50 text-amber-900 font-semibold">
+              <span>Aspirin Murni + FeCl<sub>3</sub></span>
+              <span>Kuning Pucat / Bening (–) — Murni!</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-3">
+          <h3 class="text-base font-bold text-slate-900 border-b border-slate-100 pb-2">4. Uji KLT Aspirin vs. Asam Salisilat</h3>
+          <div class="flex flex-col sm:flex-row items-center gap-4">
+            <svg viewBox="0 0 180 210" class="w-40 h-auto shrink-0 border border-slate-300 rounded-lg bg-emerald-50/60">
+              <line x1="15" y1="28" x2="165" y2="28" stroke="#64748b" stroke-dasharray="3,3" stroke-width="1.2"/>
+              <line x1="15" y1="175" x2="165" y2="175" stroke="#334155" stroke-width="1.2"/>
+              <!-- Asam Salisilat (lebih polar, di bawah) -->
+              <circle cx="55" cy="95" r="8" fill="#7e22ce" opacity="0.85"/>
+              <text x="55" y="196" text-anchor="middle" font-family="Inter" font-size="9" font-weight="700">As. Salisilat</text>
+              <!-- Aspirin (kurang polar, di atas) -->
+              <circle cx="125" cy="62" r="8" fill="#0f766e" opacity="0.9"/>
+              <text x="125" y="196" text-anchor="middle" font-family="Inter" font-size="9" font-weight="700">Aspirin</text>
+            </svg>
+            <div class="text-xs text-slate-700 space-y-2 leading-relaxed">
+              <p><strong>Eluen:</strong> Etil asetat : n-Heksana = <strong>1 : 1</strong> (Silika Gel F<sub>254</sub>).</p>
+              <p><strong>Urutan R<sub>f</sub>:</strong> Asam salisilat punya –OH fenol bebas (ikatan H kuat dengan silika) → tertahan di bawah. Aspirin gugus fenolnya sudah jadi ester (kurang polar) → <strong>R<sub>f</sub> Aspirin &gt; R<sub>f</sub> Asam Salisilat</strong>.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Prosedur & Stoikiometri -->
+      <div id="p3-alir" class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2">
+          <h4 class="font-bold text-slate-900">Prosedur Modul P3 &amp; Titik Kritis:</h4>
+          <p class="text-slate-700 leading-relaxed">
+            3 g asam salisilat + 5 mL anhidrida asetat + 5 tetes H<sub>2</sub>SO<sub>4</sub> pekat → panaskan <strong>45–50 °C (5–7 menit)</strong> hingga larut → dinginkan (mengendap di 35–40 °C) → <em>ice bath</em> + <strong>37 mL aquades dingin</strong> (hidrolisis sisa anhidrida asetat) → saring → <strong>rekristalisasi pelarut campur (9 mL etanol panas + 18 mL aquades panas sebagai <em>anti-solvent</em>)</strong> → dinginkan <em>ice bath</em> → saring kristal jarum putih.
+          </p>
+          <p class="text-xs text-amber-900 bg-amber-50 p-2.5 rounded-lg border border-amber-200">
+            <strong>Titik Kritis:</strong> Jangan panaskan &gt;60–70 °C karena aspirin terhidrolisis kembali jadi asam salisilat atau menguning!
+          </p>
+        </div>
+        <div class="font-mono text-xs bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-1.5">
+          <p class="font-sans font-bold text-sm text-slate-900 mb-2">Stoikiometri P3:</p>
+          <p>• Asam Salisilat: 3 g / 138,12 = <strong class="text-indigo-700">0,02172 mol (Pembatas)</strong></p>
+          <p>• Anhidrida Asetat: (5 × 1,082) / 102,09 = 0,05299 mol (berlebih ~2,4×)</p>
+          <p class="pt-2 border-t border-slate-200 text-emerald-800 font-bold">
+            Massa Teoritis Aspirin (Mr = 180,16):<br/>
+            = 0,02172 × 180,16 = <u>3,91 gram</u>
+          </p>
+        </div>
+      </div>
+
+      <!-- Prediksi Soal P3 -->
+      <div id="p3-soal" class="bg-white rounded-2xl border border-indigo-200 p-6 shadow-xs space-y-3 text-sm">
+        <h3 class="text-lg font-bold text-indigo-950 flex items-center gap-2">
+          <span class="px-2 py-0.5 rounded bg-indigo-600 text-white text-xs">QUIZ EAP</span>
+          Prediksi Soal EAP Percobaan 3 (Aspirin)
+        </h3>
+        <div class="border border-slate-200 rounded-xl p-4">
+          <p class="font-semibold">1. Jelaskan perbedaan antara "anhidrida asam" dan "anhidrat" sesuai koreksi modul P3!</p>
+          <button onclick="toggleAnswer(this)" class="mt-2 text-xs font-semibold text-indigo-700 cursor-pointer">▶ Lihat Pembahasan Lengkap</button>
+          <div class="answer-box mt-2 pt-2 border-t border-slate-100 text-xs text-slate-700"><strong>Anhidrida asam</strong> adalah senyawa turunan asam karboksilat (R–CO–O–CO–R) yang sangat reaktif setelah asil halida. Sedangkan <strong>anhidrat</strong> adalah istilah untuk senyawa (garam/pelarut) yang tidak mengandung molekul air (H<sub>2</sub>O).</div>
+        </div>
+        <div class="border border-slate-200 rounded-xl p-4">
+          <p class="font-semibold">2. Bagaimana pengaruh ikatan hidrogen intramolekul terhadap sifat keasaman dan reaktivitas asam salisilat?</p>
+          <button onclick="toggleAnswer(this)" class="mt-2 text-xs font-semibold text-indigo-700 cursor-pointer">▶ Lihat Pembahasan Lengkap</button>
+          <div class="answer-box mt-2 pt-2 border-t border-slate-100 text-xs text-slate-700">Ikatan H intramolekul antara –OH dan –COOH posisi orto menstabilkan anion salisilat sehingga <strong>pK<sub>a1</sub> turun jadi 2,97 (lebih asam)</strong> dibanding asam benzoat (4,20), namun menurunkan nukleofilisitas –OH fenol sehingga butuh katalis H<sub>2</sub>SO<sub>4</sub> pekat untuk asetilasi.</div>
+        </div>
+        <div class="border border-slate-200 rounded-xl p-4">
+          <p class="font-semibold">3. Jelaskan prinsip uji FeCl<sub>3</sub> pada aspirin dan apa artinya jika kristal aspirin hasil sintesis berubah warna menjadi ungu muda!</p>
+          <button onclick="toggleAnswer(this)" class="mt-2 text-xs font-semibold text-indigo-700 cursor-pointer">▶ Lihat Pembahasan Lengkap</button>
+          <div class="answer-box mt-2 pt-2 border-t border-slate-100 text-xs text-slate-700">Ion Fe<sup>3+</sup> bereaksi spesifik dengan <strong>gugus fenol bebas</strong> membentuk kompleks khelat ungu [Fe(III)(salisilat)]<sup>+</sup> (LMCT 525 nm). Jika aspirin menjadi ungu muda, berarti <strong>belum murni</strong> (masih ada sisa asam salisilat atau aspirin terhidrolisis).</div>
+        </div>
+        <div class="border border-slate-200 rounded-xl p-4">
+          <p class="font-semibold">4. Mengapa pada rekristalisasi aspirin digunakan pelarut campur etanol panas dan air panas?</p>
+          <button onclick="toggleAnswer(this)" class="mt-2 text-xs font-semibold text-indigo-700 cursor-pointer">▶ Lihat Pembahasan Lengkap</button>
+          <div class="answer-box mt-2 pt-2 border-t border-slate-100 text-xs text-slate-700">Etanol panas berfungsi sebagai pelarut baik (<em>good solvent</em>) untuk melarutkan aspirin, sedangkan air berfungsi sebagai <em>anti-solvent</em> karena aspirin sukar larut dalam air dingin, sehingga saat didinginkan kristal aspirin murni mengendap sempurna.</div>
+        </div>
+        <div class="border border-slate-200 rounded-xl p-4">
+          <p class="font-semibold">5. Mengapa sintesis aspirin memakai anhidrida asetat, bukan asam asetat glasial?</p>
+          <button onclick="toggleAnswer(this)" class="mt-2 text-xs font-semibold text-indigo-700 cursor-pointer">▶ Lihat Pembahasan Lengkap</button>
+          <div class="answer-box mt-2 pt-2 border-t border-slate-100 text-xs text-slate-700">Anhidrida asetat jauh lebih elektrofilik/reaktif terhadap nukleofil lemah (fenol) dan tidak menghasilkan air (H<sub>2</sub>O) sebagai produk samping, sehingga reaksi berjalan searah (tidak mengalami hidrolisis balik).</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 4: PERCOBAAN 4 — SINTESIS ASETANILIDA                             -->
+    <!-- ===================================================================== -->
+    <section id="tab-p4" class="tab-panel space-y-6">
+      <div class="bg-amber-50 border-l-4 border-amber-500 rounded-xl p-5 shadow-xs">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-amber-800 bg-amber-200/70 px-2.5 py-1 rounded-md">
+            Fokus &amp; Catatan Kritis P4
+          </span>
+          <span class="text-xs font-semibold text-amber-900">Asisten: Intan Ali Khusnayaini</span>
+        </div>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Percobaan 4: Sintesis Asetanilida (N-Fenilasetamida)</h2>
+        <p class="text-xs sm:text-sm text-slate-800 mt-2 leading-relaxed">
+          Reaksi <strong>Asetilasi Amina Aromatik (Amidasi)</strong> antara <strong>Anilin + Asam Asetat Glasial</strong> menggunakan metode <strong>destilasi bertahap</strong> (bukan asetil klorida seperti typo di bagian Tujuan modul). Sangat erat kaitannya dengan kisi-kisi <strong>SE Aromatik</strong> (proteksi gugus –NH<sub>2</sub> menjadi aktivator moderat –NHCOCH<sub>3</sub>!).
+        </p>
+      </div>
+
+      <!-- Dasar Teori & Prinsip Destilasi -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-4 text-xs sm:text-sm">
+        <h3 class="text-lg font-bold text-slate-900 border-b border-slate-100 pb-2">1. Dasar Teori, Prinsip Destilasi Le Chatelier, &amp; Hubungan SEAr</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+            <h4 class="font-bold text-slate-900">Mengapa Pakai Destilasi Bertahap (Bukan Refluks)?</h4>
+            <p class="text-slate-700 leading-relaxed">
+              Reaksi <span class="font-mono">Ph–NH<sub>2</sub> + CH<sub>3</sub>COOH ⇌ Ph–NHCOCH<sub>3</sub> + H<sub>2</sub>O</span> bersifat <strong>reversibel</strong>. Destilasi mengeluarkan uap <strong>H<sub>2</sub>O</strong> secara kontinu dari labu sehingga sesuai <strong>Asas Le Chatelier</strong> kesetimbangan bergeser ke kanan (rendemen meningkat).
+            </p>
+            <ul class="list-disc list-inside text-xs text-slate-700 space-y-1">
+              <li><strong>68 °C:</strong> Tetesan awal fraksi volatil/uap air awal.</li>
+              <li><strong>104–105 °C:</strong> Distilasi air hasil reaksi (±3 mL).</li>
+              <li><strong>120 °C:</strong> Menguapkan kelebihan asam asetat (td 118 °C); anilin (184 °C) &amp; asetanilida (304 °C) tetap di labu.</li>
+            </ul>
+          </div>
+          <div class="p-4 rounded-xl bg-indigo-50/60 border border-indigo-200 space-y-2">
+            <h4 class="font-bold text-indigo-950">Kaitan dengan SE Aromatik (Proteksi Anilin):</h4>
+            <p class="text-slate-700 leading-relaxed">
+              Gugus <strong>–NH<sub>2</sub></strong> pada anilin adalah aktivator terlalu kuat (memicu polisubstitusi &amp; terprotonasi jadi –NH<sub>3</sub><sup>+</sup> pengarah <em>meta</em> di asam kuat). Dengan mengubahnya menjadi <strong>asetanilida (–NHCOCH<sub>3</sub>)</strong>, PEB nitrogen beresonansi juga ke karbonil C=O sehingga menjadi <strong>aktivator moderat pengarah orto-para</strong> (dominan <em>para</em> karena halangan sterik).
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- SVG Struktur & Retrosintesis P4 -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-4">
+        <h3 class="text-lg font-bold text-slate-900 border-b border-slate-100 pb-2">2. Struktur, Retrosintesis, &amp; Mekanisme Amidasi Termal</h3>
+        <div class="overflow-x-auto bg-slate-50 border border-slate-200 rounded-xl p-4 flex justify-center">
+          <svg viewBox="0 0 800 135" class="w-full max-w-[800px] h-auto" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="p4-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f172a"/>
+              </marker>
+            </defs>
+            <!-- Anilin -->
+            <g transform="translate(20, 15)">
+              <polygon points="30,16 50,28 50,52 30,64 10,52 10,28" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+              <circle cx="30" cy="40" r="13" fill="none" stroke="#0f172a" stroke-width="1.5"/>
+              <line x1="50" y1="40" x2="74" y2="40" stroke="#0f172a" stroke-width="1.8"/>
+              <text x="78" y="45" font-family="Inter" font-size="12.5" font-weight="700">NH₂</text>
+              <text x="52" y="88" text-anchor="middle" font-family="Inter" font-size="11" font-weight="700">Anilin (td 184 °C)</text>
+            </g>
+            <text x="155" y="60" font-family="Inter" font-size="18" font-weight="700">+</text>
+            <!-- Asam Asetat -->
+            <g transform="translate(180, 15)">
+              <text x="4" y="48" font-family="Inter" font-size="12" font-weight="700">H₃C</text>
+              <line x1="34" y1="42" x2="54" y2="34" stroke="#0f172a" stroke-width="1.8"/>
+              <line x1="52" y1="34" x2="52" y2="16" stroke="#0f172a" stroke-width="1.8"/>
+              <line x1="56" y1="34" x2="56" y2="16" stroke="#0f172a" stroke-width="1.8"/>
+              <text x="54" y="12" text-anchor="middle" font-family="Inter" font-size="12" font-weight="700">O</text>
+              <line x1="54" y1="34" x2="76" y2="44" stroke="#0f172a" stroke-width="1.8"/>
+              <text x="79" y="49" font-family="Inter" font-size="12" font-weight="700">OH</text>
+              <text x="54" y="88" text-anchor="middle" font-family="Inter" font-size="11" font-weight="700">As. Asetat Glasial</text>
+            </g>
+            <!-- Panah -->
+            <g transform="translate(310, 55)">
+              <line x1="0" y1="0" x2="115" y2="0" stroke="#0f172a" stroke-width="2" marker-end="url(#p4-arr)"/>
+              <text x="55" y="-8" text-anchor="middle" font-family="Inter" font-size="11" font-weight="700" fill="#0f766e">Δ / Destilasi</text>
+              <text x="55" y="15" text-anchor="middle" font-family="Inter" font-size="10" fill="#475569">68 → 105 → 120 °C</text>
+            </g>
+            <!-- Asetanilida -->
+            <g transform="translate(445, 15)">
+              <polygon points="30,16 50,28 50,52 30,64 10,52 10,28" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+              <circle cx="30" cy="40" r="13" fill="none" stroke="#0f172a" stroke-width="1.5"/>
+              <line x1="50" y1="40" x2="74" y2="40" stroke="#0f172a" stroke-width="1.8"/>
+              <text x="77" y="45" font-family="Inter" font-size="12" font-weight="700">NH</text>
+              <line x1="98" y1="40" x2="124" y2="40" stroke="#0f172a" stroke-width="1.8"/>
+              <line x1="111" y1="24" x2="111" y2="56" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="3,2"/>
+              <line x1="122" y1="40" x2="122" y2="20" stroke="#0f172a" stroke-width="1.8"/>
+              <line x1="126" y1="40" x2="126" y2="20" stroke="#0f172a" stroke-width="1.8"/>
+              <text x="124" y="15" text-anchor="middle" font-family="Inter" font-size="12" font-weight="700">O</text>
+              <line x1="124" y1="40" x2="148" y2="50" stroke="#0f172a" stroke-width="1.8"/>
+              <text x="151" y="55" font-family="Inter" font-size="12" font-weight="700">CH₃</text>
+              <text x="90" y="88" text-anchor="middle" font-family="Inter" font-size="11" font-weight="700" fill="#0f766e">Asetanilida (tl 113–115 °C)</text>
+            </g>
+            <text x="675" y="60" font-family="Inter" font-size="14" font-weight="700">+ H₂O (g)</text>
+          </svg>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-700 bg-slate-50 p-4 rounded-xl border border-slate-200 leading-relaxed">
+          <strong>Mekanisme 5 Tahap:</strong> (1) Pembentukan garam <em>anilinium asetat</em> pada suhu ruang; (2) Pemanasan mendorong serangan nukleofilik PEB nitrogen anilin ke C karbonil asam asetat; (3) Terbentuk intermediet tetrahedral; (4) Transfer proton membentuk gugus pergi –OH<sub>2</sub><sup>+</sup>; (5) Eliminasi H<sub>2</sub>O (langsung didestilasi keluar) menghasilkan <strong>asetanilida</strong>.
+        </p>
+      </div>
+
+      <!-- Prosedur 3 Tahap & Stoikiometri -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs sm:text-sm">
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-2.5">
+          <h3 class="text-base font-bold text-slate-900 border-b border-slate-100 pb-2">3. Alur 3 Tahap &amp; Titik Kritis P4</h3>
+          <ul class="list-disc list-inside space-y-1.5 text-slate-700">
+            <li><strong>(a) Destilasi:</strong> 5 mL anilin + 5 mL asam asetat glasial + <strong>batu didih</strong> (cegah <em>bumping</em>) → destilasi 68 → 104–105 → 120 °C.</li>
+            <li><strong>(b) Kristalisasi &amp; Dekolorisasi:</strong> Tuang sisa panas ke 87,5 mL aquades + aduk cepat → saring → larutkan residu di aquades panas + <strong>karbon aktif</strong> (adsorpsi pengotor warna hasil oksidasi anilin) → <strong>WAJIB saring panas</strong> (cegah asetanilida mengkristal di corong!) → dinginkan <em>ice bath</em> → saring kristal putih mengkilap.</li>
+            <li><strong>(c) Uji KLT:</strong> Plat silika gel F<sub>254</sub>, eluen n-heksana : etil asetat. <strong>Titik Kritis:</strong> Jangan masukkan karbon aktif saat larutan mendidih hebat agar tidak <em>foaming/bumping</em>!</li>
+          </ul>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-2">
+          <h3 class="text-base font-bold text-slate-900 border-b border-slate-100 pb-2">4. Stoikiometri P4</h3>
+          <div class="font-mono text-xs bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-1.5">
+            <p>• Anilin: (5 × 1,022) / 93,13 = <strong class="text-indigo-700">0,05487 mol (Pembatas)</strong></p>
+            <p>• Asam Asetat Glasial: (5 × 1,049) / 60,05 = 0,08734 mol (berlebih)</p>
+            <p class="pt-2 border-t border-slate-200 text-emerald-800 font-bold">
+              Massa Teoritis Asetanilida (Mr = 135,17):<br/>
+              = 0,05487 × 135,17 = <u>7,42 gram</u>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Prediksi Soal P4 -->
+      <div class="bg-white rounded-2xl border border-indigo-200 p-6 shadow-xs space-y-3 text-sm">
+        <h3 class="text-lg font-bold text-indigo-950 flex items-center gap-2">
+          <span class="px-2 py-0.5 rounded bg-indigo-600 text-white text-xs">QUIZ EAP</span>
+          Prediksi Soal EAP Percobaan 4 (Asetanilida)
+        </h3>
+        <div class="border border-slate-200 rounded-xl p-4">
+          <p class="font-semibold">1. Mengapa sintesis asetanilida dari anilin dan asam asetat glasial menggunakan rangkaian destilasi, bukan refluks biasa?</p>
+          <button onclick="toggleAnswer(this)" class="mt-2 text-xs font-semibold text-indigo-700 cursor-pointer">▶ Lihat Pembahasan Lengkap</button>
+          <div class="answer-box mt-2 pt-2 border-t border-slate-100 text-xs text-slate-700">Reaksi bersifat reversibel dan menghasilkan air (H<sub>2</sub>O). Destilasi mengeluarkan uap air dari sistem sehingga sesuai Asas Le Chatelier kesetimbangan bergeser ke kanan (produk asetanilida).</div>
+        </div>
+        <div class="border border-slate-200 rounded-xl p-4">
+          <p class="font-semibold">2. Apa fungsi karbon aktif dan mengapa penyaringan setelah penambahan karbon aktif wajib dilakukan dalam keadaan panas?</p>
+          <button onclick="toggleAnswer(this)" class="mt-2 text-xs font-semibold text-indigo-700 cursor-pointer">▶ Lihat Pembahasan Lengkap</button>
+          <div class="answer-box mt-2 pt-2 border-t border-slate-100 text-xs text-slate-700">Karbon aktif mengadsorpsi pengotor berwarna (produk oksidasi anilin). Penyaringan wajib panas karena asetanilida sangat mudah mengkristal saat suhu turun; jika dingin, kristal asetanilida ikut tertahan di kertas saring bersama karbon aktif.</div>
+        </div>
+        <div class="border border-slate-200 rounded-xl p-4">
+          <p class="font-semibold">3. Mengapa anilin sering diubah terlebih dahulu menjadi asetanilida sebelum dilakukan reaksi Substitusi Elektrofilik Aromatik (SEAr)?</p>
+          <button onclick="toggleAnswer(this)" class="mt-2 text-xs font-semibold text-indigo-700 cursor-pointer">▶ Lihat Pembahasan Lengkap</button>
+          <div class="answer-box mt-2 pt-2 border-t border-slate-100 text-xs text-slate-700">Gugus –NH<sub>2</sub> terlalu reaktif (memicu polisubstitusi) dan mudah terprotonasi jadi –NH<sub>3</sub><sup>+</sup> (deaktivator <em>meta</em>) dalam asam. Gugus –NHCOCH<sub>3</sub> menurunkan reaktivitas secara terkendali (aktivator moderat) dan mengarahkan monosubstitusi ke posisi <em>para</em>.</div>
+        </div>
+        <div class="border border-slate-200 rounded-xl p-4">
+          <p class="font-semibold">4. Apa fungsi batu didih pada proses destilasi?</p>
+          <button onclick="toggleAnswer(this)" class="mt-2 text-xs font-semibold text-indigo-700 cursor-pointer">▶ Lihat Pembahasan Lengkap</button>
+          <div class="answer-box mt-2 pt-2 border-t border-slate-100 text-xs text-slate-700">Pori-pori batu didih menyediakan situs nukleasi gelembung uap agar pendidihan berlangsung merata dan mencegah letupan cairan mendadak (<em>bumping</em>).</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 5: PERCOBAAN 5 — SINTESIS 4-METILUMBELLIFERONA                    -->
+    <!-- ===================================================================== -->
+    <section id="tab-p5" class="tab-panel space-y-6">
+      <div class="bg-amber-50 border-l-4 border-amber-500 rounded-xl p-5 shadow-xs">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-amber-800 bg-amber-200/70 px-2.5 py-1 rounded-md">
+            Kisi-Kisi Resmi Aslab P5
+          </span>
+          <span class="text-xs font-semibold text-amber-900">Asisten: Raihan Muhammad Al-Fattah</span>
+        </div>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Percobaan 5: Sintesis 4-Metilumbelliferona (Kondensasi Pechmann)</h2>
+        <ul class="mt-3 space-y-1 text-sm text-slate-800 list-disc list-inside">
+          <li><strong>Fokus 1:</strong> <strong>Starting Material</strong> (Resorsinol + Etil asetoasetat + H<sub>2</sub>SO<sub>4</sub> pekat).</li>
+          <li><strong>Fokus 2:</strong> <strong>Alasan Tiap Perlakuan</strong> (suhu 5 °C, es batu, NaOH 10%, H<sub>2</sub>SO<sub>4</sub> encer, rekristalisasi).</li>
+          <li><strong>Fokus 3:</strong> <strong>Eluen untuk KLT</strong> &amp; visualisasi fluoresensi biru UV!</li>
+        </ul>
+      </div>
+
+      <!-- Dasar Teori & Starting Material -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-4 text-xs sm:text-sm">
+        <h3 class="text-lg font-bold text-slate-900 border-b border-slate-100 pb-2">1. Dasar Teori: Kondensasi Pechmann &amp; Starting Materials</h3>
+        <p class="text-slate-700 leading-relaxed">
+          <strong>4-Metilumbelliferona (4-MU)</strong> — IUPAC: <strong>7-hidroksi-4-metil-2H-kromen-2-on</strong> (C<sub>10</sub>H<sub>8</sub>O<sub>3</sub>, Mr = 176,17, tl <strong>185–186 °C</strong>) adalah turunan kumarin yang berfluoresensi <strong>biru terang</strong> di bawah sinar UV. Disintesis melalui <strong>Kondensasi Pechmann</strong> (SE Aromatik + laktonisasi + dehidrasi):
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <p class="font-bold text-slate-900 mb-1">1. Resorsinol (1,3-dihidroksibenzena)</p>
+            <p class="text-slate-700">Cincin aromatik <strong>sangat teraktivasi</strong> karena dua gugus –OH posisi <em>meta</em> saling mengaktifkan posisi <strong>C-4 &amp; C-6</strong> secara sinergis (<em>orto</em> &amp; <em>para</em>) untuk reaksi <strong>SE Aromatik</strong>!</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <p class="font-bold text-slate-900 mb-1">2. Etil Asetoasetat (β-Ketoester)</p>
+            <p class="text-slate-700">IUPAC: <em>etil 3-oksobutanoat</em>. Punya gugus <strong>keton</strong> (elektrofil SEAr) dan gugus <strong>ester</strong> (elektrofil siklisasi/laktonisasi intramolekul).</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <p class="font-bold text-slate-900 mb-1">3. H<sub>2</sub>SO<sub>4</sub> Pekat (15 mL)</p>
+            <p class="text-slate-700">Berperan ganda sebagai <strong>katalis asam kuat</strong>, <strong>pelarut reaksi</strong>, dan <strong>agen pendehidrasi</strong> (menyerap H<sub>2</sub>O &amp; EtOH).</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- SVG Struktur & Reaksi P5 -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-4">
+        <h3 class="text-lg font-bold text-slate-900 border-b border-slate-100 pb-2">2. Struktur Kimia, Retrosintesis, &amp; Mekanisme 3 Fase</h3>
+        <div class="overflow-x-auto bg-slate-50 border border-slate-200 rounded-xl p-4 flex justify-center">
+          <svg viewBox="0 0 820 150" class="w-full max-w-[820px] h-auto" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="p5-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f172a"/>
+              </marker>
+            </defs>
+            <!-- Resorsinol -->
+            <g transform="translate(20, 22)">
+              <polygon points="35,16 58,29 58,55 35,68 12,55 12,29" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+              <circle cx="35" cy="42" r="14" fill="none" stroke="#0f172a" stroke-width="1.5"/>
+              <line x1="35" y1="16" x2="35" y2="2" stroke="#0f172a" stroke-width="1.8"/>
+              <text x="35" y="-2" text-anchor="middle" font-family="Inter" font-size="11.5" font-weight="700" fill="#dc2626">OH</text>
+              <line x1="58" y1="55" x2="78" y2="65" stroke="#0f172a" stroke-width="1.8"/>
+              <text x="82" y="72" font-family="Inter" font-size="11.5" font-weight="700" fill="#dc2626">OH</text>
+              <text x="42" y="96" text-anchor="middle" font-family="Inter" font-size="11" font-weight="700">Resorsinol</text>
+            </g>
+            <text x="135" y="68" font-family="Inter" font-size="18" font-weight="700">+</text>
+            <!-- Etil asetoasetat -->
+            <g transform="translate(155, 28)">
+              <text x="2" y="46" font-family="Inter" font-size="11" font-weight="700">H₃C</text>
+              <line x1="28" y1="40" x2="46" y2="32" stroke="#0f172a" stroke-width="1.8"/>
+              <line x1="44" y1="32" x2="44" y2="14" stroke="#0f172a" stroke-width="1.8"/>
+              <line x1="48" y1="32" x2="48" y2="14" stroke="#0f172a" stroke-width="1.8"/>
+              <text x="46" y="10" text-anchor="middle" font-family="Inter" font-size="11" font-weight="700">O</text>
+              <line x1="46" y1="32" x2="72" y2="44" stroke="#0f172a" stroke-width="1.8"/>
+              <line x1="72" y1="44" x2="98" y2="32" stroke="#0f172a" stroke-width="1.8"/>
+              <line x1="96" y1="32" x2="96" y2="14" stroke="#0f172a" stroke-width="1.8"/>
+              <line x1="100" y1="32" x2="100" y2="14" stroke="#0f172a" stroke-width="1.8"/>
+              <text x="98" y="10" text-anchor="middle" font-family="Inter" font-size="11" font-weight="700">O</text>
+              <line x1="98" y1="32" x2="122" y2="44" stroke="#0f172a" stroke-width="1.8"/>
+              <text x="125" y="48" font-family="Inter" font-size="11" font-weight="700">OEt</text>
+              <text x="72" y="90" text-anchor="middle" font-family="Inter" font-size="11" font-weight="700">Etil Asetoasetat</text>
+            </g>
+            <!-- Panah -->
+            <g transform="translate(320, 62)">
+              <line x1="0" y1="0" x2="105" y2="0" stroke="#0f172a" stroke-width="2" marker-end="url(#p5-arr)"/>
+              <text x="50" y="-8" text-anchor="middle" font-family="Inter" font-size="10.5" font-weight="700" fill="#0f766e">H₂SO₄ pekat</text>
+              <text x="50" y="15" text-anchor="middle" font-family="Inter" font-size="10" fill="#475569">T = 5 °C (30 mnt)</text>
+            </g>
+            <!-- 4-Metilumbelliferona (Kumarin) -->
+            <g transform="translate(455, 22)">
+              <!-- Benzene ring -->
+              <polygon points="35,16 58,29 58,55 35,68 12,55 12,29" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+              <circle cx="35" cy="42" r="13" fill="none" stroke="#0f172a" stroke-width="1.5"/>
+              <!-- 7-OH -->
+              <line x1="12" y1="55" x2="-8" y2="65" stroke="#0f172a" stroke-width="1.8"/>
+              <text x="-28" y="70" font-family="Inter" font-size="11" font-weight="700" fill="#dc2626">HO</text>
+              <!-- Pyrone ring -->
+              <line x1="58" y1="29" x2="84" y2="16" stroke="#0f172a" stroke-width="1.8"/>
+              <!-- 4-CH3 -->
+              <line x1="84" y1="16" x2="84" y2="0" stroke="#0f172a" stroke-width="1.8"/>
+              <text x="84" y="-4" text-anchor="middle" font-family="Inter" font-size="10.5" font-weight="700" fill="#0f766e">CH₃</text>
+              <!-- C4=C3 -->
+              <line x1="84" y1="16" x2="108" y2="29" stroke="#0f172a" stroke-width="1.8"/>
+              <line x1="84" y1="22" x2="103" y2="32" stroke="#0f172a" stroke-width="1.8"/>
+              <!-- C3-C2(=O) -->
+              <line x1="108" y1="29" x2="108" y2="55" stroke="#0f172a" stroke-width="1.8"/>
+              <line x1="108" y1="53" x2="126" y2="63" stroke="#0f172a" stroke-width="1.8"/>
+              <line x1="105" y1="57" x2="123" y2="67" stroke="#0f172a" stroke-width="1.8"/>
+              <text x="129" y="71" font-family="Inter" font-size="11" font-weight="700">O</text>
+              <!-- C2-O1-C8a -->
+              <line x1="108" y1="55" x2="90" y2="64" stroke="#0f172a" stroke-width="1.8"/>
+              <text x="83" y="71" text-anchor="middle" font-family="Inter" font-size="11.5" font-weight="700" fill="#0284c7">O</text>
+              <line x1="75" y1="64" x2="58" y2="55" stroke="#0f172a" stroke-width="1.8"/>
+              <text x="65" y="96" text-anchor="middle" font-family="Inter" font-size="11" font-weight="700" fill="#1d4ed8">4-Metilumbelliferona (tl 185–186 °C)</text>
+              <text x="65" y="110" text-anchor="middle" font-family="Inter" font-size="9.5" fill="#475569">7-hidroksi-4-metil-2H-kromen-2-on</text>
+            </g>
+            <text x="620" y="68" font-family="Inter" font-size="12.5" font-weight="700">+ EtOH + H₂O</text>
+          </svg>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-700 bg-slate-50 p-4 rounded-xl border border-slate-200 leading-relaxed">
+          <strong>Mekanisme 3 Fase Kondensasi Pechmann:</strong> (1) <strong>SE Aromatik (SEAr)</strong> — posisi C-4 resorsinol menyerang keton terprotonasi etil asetoasetat membentuk kompleks-σ lalu re-aromatisasi; (2) <strong>Laktonisasi Intramolekul</strong> — gugus –OH posisi orto menyerang gugus ester terprotonasi melepaskan etanol (C<sub>2</sub>H<sub>5</sub>OH); (3) <strong>Dehidrasi</strong> — pelepasan H<sub>2</sub>O membentuk ikatan rangkap C3=C4 terkonjugasi menghasilkan sistem kumarin 4-MU.
+        </p>
+      </div>
+
+      <!-- Tabel Alasan Tiap Perlakuan (KISI-KISI WAJIB P5) -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-4">
+        <h3 class="text-lg font-bold text-slate-900 border-b border-slate-100 pb-2">3. Tabel Alasan Tiap Perlakuan (Kisi-Kisi Wajib P5!)</h3>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+          <table class="w-full text-left text-xs sm:text-sm border-collapse">
+            <thead class="bg-slate-900 text-white">
+              <tr><th class="p-3 w-1/3">Perlakuan Prosedur P5</th><th class="p-3">Alasan Ilmiah Kritis</th></tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              <tr><td class="p-3 font-semibold">Mendinginkan H<sub>2</sub>SO<sub>4</sub> pekat di <em>ice bath</em> (5 °C) &amp; penetesan perlahan</td><td class="p-3">Reaksi sangat eksotermik; jika suhu &gt;10–15 °C, H<sub>2</sub>SO<sub>4</sub> memicu <strong>sulfonasi cincin aromatik</strong>, oksidasi resorsinol jadi tar hitam, &amp; dekomposisi etil asetoasetat.</td></tr>
+              <tr class="bg-slate-50"><td class="p-3 font-semibold">Menuang campuran reaksi ke gelas piala berisi es batu sambil diaduk</td><td class="p-3"><strong>Quenching</strong> (menghentikan reaksi), menyerap kalor pengenceran H<sub>2</sub>SO<sub>4</sub> agar aman, dan <strong>mengendapkan 4-MU</strong> (sukar larut air dingin).</td></tr>
+              <tr><td class="p-3 font-semibold">Melarutkan endapan kasar dengan NaOH 10%</td><td class="p-3"><strong>Pemurnian Asam-Basa!</strong> Gugus 7-OH fenol pada 4-MU bereaksi dengan NaOH membentuk garam <strong>natrium fenoksida (4-MU-O<sup>−</sup>Na<sup>+</sup>)</strong> yang larut air (kuning-kehijauan), memisahkannya dari pengotor organik netral.</td></tr>
+              <tr class="bg-slate-50"><td class="p-3 font-semibold">Mengendapkan kembali dengan H<sub>2</sub>SO<sub>4</sub> encer + aduk kuat</td><td class="p-3"><strong>Re-protonasi (Asidifikasi)!</strong> Mengubah 4-MU-O<sup>−</sup> kembali menjadi molekul netral 4-MU-OH yang tidak larut air sehingga mengendap jauh lebih murni.</td></tr>
+              <tr><td class="p-3 font-semibold">Pencucian aquades dingin &amp; rekristalisasi etanol</td><td class="p-3">Membilas garam Na<sub>2</sub>SO<sub>4</sub> / sisa asam dan membentuk kisi kristal murni (tl 185–186 °C).</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- KLT P5 & Stoikiometri -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-3">
+          <h3 class="text-base font-bold text-slate-900 border-b border-slate-100 pb-2">4. Eluen &amp; Profil KLT P5 (Kisi-Kisi Wajib P5!)</h3>
+          <div class="flex flex-col sm:flex-row items-center gap-4">
+            <svg viewBox="0 0 200 210" class="w-44 h-auto shrink-0 border border-slate-300 rounded-lg bg-slate-900">
+              <line x1="15" y1="26" x2="185" y2="26" stroke="#64748b" stroke-dasharray="3,3" stroke-width="1.2"/>
+              <line x1="15" y1="175" x2="185" y2="175" stroke="#94a3b8" stroke-width="1.2"/>
+              <!-- Resorsinol (paling polar, 2 -OH) -->
+              <circle cx="48" cy="128" r="8" fill="#cbd5e1"/>
+              <text x="48" y="195" text-anchor="middle" font-family="Inter" font-size="8.5" font-weight="700" fill="#e2e8f0">Resorsinol</text>
+              <!-- 4-MU (fluoresen biru terang!) -->
+              <circle cx="102" cy="86" r="9" fill="#38bdf8" stroke="#bae6fd" stroke-width="2"/>
+              <text x="102" y="195" text-anchor="middle" font-family="Inter" font-size="8.5" font-weight="700" fill="#38bdf8">4-MU (UV)</text>
+              <!-- Etil asetoasetat (paling nonpolar) -->
+              <circle cx="155" cy="52" r="8" fill="#cbd5e1"/>
+              <text x="155" y="195" text-anchor="middle" font-family="Inter" font-size="8.5" font-weight="700" fill="#e2e8f0">EAA</text>
+            </svg>
+            <div class="text-xs text-slate-700 space-y-2 leading-relaxed">
+              <p><strong>Eluen KLT:</strong> Etil asetat : n-Heksana (<strong>1:1</strong> atau <strong>2:1</strong> v/v) atau Kloroform : Metanol (9:1) karena 4-MU cukup polar.</p>
+              <p><strong>Urutan R<sub>f</sub>:</strong> <strong>Etil asetoasetat</strong> (paling nonpolar, R<sub>f</sub> terbesar) &gt; <strong>4-MU</strong> (1 –OH + lakton, R<sub>f</sub> sedang, <strong>fluoresensi biru terang UV 365 nm!</strong>) &gt; <strong>Resorsinol</strong> (2 –OH fenol, paling polar, R<sub>f</sub> terkecil).</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-3">
+          <h3 class="text-base font-bold text-slate-900 border-b border-slate-100 pb-2">5. Stoikiometri P5</h3>
+          <div class="font-mono text-xs bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-1.5">
+            <p>• Resorsinol: 1,10 g / 110,11 = <strong class="text-indigo-700">0,00999 mol (Pembatas)</strong></p>
+            <p>• Etil asetoasetat: 1,34 g / 130,14 = 0,01030 mol (berlebih)</p>
+            <p class="pt-2 border-t border-slate-200 text-emerald-800 font-bold">
+              Massa Teoritis 4-MU (Mr = 176,17):<br/>
+              = 0,00999 × 176,17 = <u>1,76 gram</u>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Prediksi Soal P5 -->
+      <div class="bg-white rounded-2xl border border-indigo-200 p-6 shadow-xs space-y-3 text-sm">
+        <h3 class="text-lg font-bold text-indigo-950 flex items-center gap-2">
+          <span class="px-2 py-0.5 rounded bg-indigo-600 text-white text-xs">QUIZ EAP</span>
+          Prediksi Soal EAP Percobaan 5 (4-Metilumbelliferona)
+        </h3>
+        <div class="border border-slate-200 rounded-xl p-4">
+          <p class="font-semibold">1. Sebutkan starting material sintesis 4-metilumbelliferona dan mengapa resorsinol sangat reaktif dalam reaksi SE Aromatik?</p>
+          <button onclick="toggleAnswer(this)" class="mt-2 text-xs font-semibold text-indigo-700 cursor-pointer">▶ Lihat Pembahasan Lengkap</button>
+          <div class="answer-box mt-2 pt-2 border-t border-slate-100 text-xs text-slate-700">Starting material: <strong>Resorsinol (1,3-dihidroksibenzena)</strong> dan <strong>Etil asetoasetat</strong> (+ H<sub>2</sub>SO<sub>4</sub> pekat). Dua gugus –OH pada posisi <em>meta</em> saling mengaktifkan posisi C-4 dan C-6 secara sinergis (<em>orto</em> terhadap satu –OH dan <em>para</em> terhadap –OH lainnya).</div>
+        </div>
+        <div class="border border-slate-200 rounded-xl p-4">
+          <p class="font-semibold">2. Jelaskan alasan penambahan NaOH 10% diikuti pengendapan ulang dengan H<sub>2</sub>SO<sub>4</sub> encer pada pemurnian 4-MU!</p>
+          <button onclick="toggleAnswer(this)" class="mt-2 text-xs font-semibold text-indigo-700 cursor-pointer">▶ Lihat Pembahasan Lengkap</button>
+          <div class="answer-box mt-2 pt-2 border-t border-slate-100 text-xs text-slate-700">Teknik ekstraksi asam-basa: 4-MU punya gugus fenol (7-OH) yang larut dalam NaOH 10% sebagai garam fenoksida (memisahkan dari pengotor netral), lalu diasamkan dengan H<sub>2</sub>SO<sub>4</sub> encer agar terprotonasi kembali dan mengendap sebagai 4-MU murni.</div>
+        </div>
+        <div class="border border-slate-200 rounded-xl p-4">
+          <p class="font-semibold">3. Mengapa suhu reaksi harus dijaga pada 5 °C saat penetesan ke H<sub>2</sub>SO<sub>4</sub> pekat?</p>
+          <button onclick="toggleAnswer(this)" class="mt-2 text-xs font-semibold text-indigo-700 cursor-pointer">▶ Lihat Pembahasan Lengkap</button>
+          <div class="answer-box mt-2 pt-2 border-t border-slate-100 text-xs text-slate-700">Reaksi sangat eksotermik; suhu tinggi menyebabkan sulfonasi cincin aromatik, oksidasi resorsinol membentuk tar hitam, dan dekomposisi etil asetoasetat.</div>
+        </div>
+        <div class="border border-slate-200 rounded-xl p-4">
+          <p class="font-semibold">4. Eluen apa yang cocok untuk KLT 4-MU dan bagaimana urutan nilai R<sub>f</sub> antara resorsinol, 4-MU, dan etil asetoasetat?</p>
+          <button onclick="toggleAnswer(this)" class="mt-2 text-xs font-semibold text-indigo-700 cursor-pointer">▶ Lihat Pembahasan Lengkap</button>
+          <div class="answer-box mt-2 pt-2 border-t border-slate-100 text-xs text-slate-700">Eluen semipolar-polar seperti <strong>Etil asetat : n-Heksana (1:1 atau 2:1)</strong>. Urutan R<sub>f</sub>: <strong>Etil asetoasetat &gt; 4-MU (fluoresensi biru UV) &gt; Resorsinol</strong> (2 gugus –OH paling polar, paling tertahan di silika).</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 6: PERCOBAAN 6 — SINTESIS CHALCON                                 -->
+    <!-- ===================================================================== -->
+    <section id="tab-p6" class="tab-panel space-y-6">
+      <div class="bg-amber-50 border-l-4 border-amber-500 rounded-xl p-5 shadow-xs">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-amber-800 bg-amber-200/70 px-2.5 py-1 rounded-md">
+            Kisi-Kisi Resmi Aslab P6
+          </span>
+          <span class="text-xs font-semibold text-amber-900">Asisten: Lela Agustin</span>
+        </div>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Percobaan 6: Sintesis Chalcon ((E)-1,3-Difenilprop-2-en-1-on)</h2>
+        <ul class="mt-3 space-y-1 text-sm text-slate-800 list-disc list-inside">
+          <li><strong>Fokus 1:</strong> Pelajari <strong>modul, sintesis, dan produk P6</strong> (struktur, stereokimia (E)-chalcon, mekanisme Claisen–Schmidt).</li>
+          <li><strong>Fokus 2:</strong> Pelajari <strong>Rekristalisasi secara mendalam</strong> (prinsip, syarat pelarut, bahaya <em>oiling out</em>, analisis massa).</li>
+        </ul>
+      </div>
+
+      <!-- Dasar Teori & Produk -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-4 text-xs sm:text-sm">
+        <h3 class="text-lg font-bold text-slate-900 border-b border-slate-100 pb-2">1. Dasar Teori, Produk (E)-Chalcon, &amp; Mekanisme Claisen–Schmidt</h3>
+        <p class="text-slate-700 leading-relaxed">
+          <strong>Chalcon</strong> (IUPAC: <strong>(E)-1,3-difenilprop-2-en-1-on</strong>; C<sub>15</sub>H<sub>12</sub>O, Mr = 208,26, tl <strong>55–58 °C</strong>, kristal kuning pucat) disintesis lewat <strong>Kondensasi Claisen–Schmidt</strong> antara <strong>Asetofenon</strong> (3 H-α, donor enolat) dan <strong>Benzaldehida</strong> (tanpa H-α, elektrofil) berkatalis <strong>NaOH 60%</strong> dalam etanol 95%. Produk dominan berupa <strong>isomer (E) / trans</strong> karena halangan sterik antara gugus fenil dan benzoil jauh lebih kecil. Di alam chalcon sulit diisolasi karena enzim <em>chalcone isomerase</em> cepat mengubahnya menjadi flavanon.
+        </p>
+
+        <!-- SVG Reaksi Chalcon -->
+        <div class="overflow-x-auto bg-slate-50 border border-slate-200 rounded-xl p-4 flex justify-center">
+          <svg viewBox="0 0 800 135" class="w-full max-w-[800px] h-auto" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="p6-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f172a"/>
+              </marker>
+            </defs>
+            <!-- Asetofenon -->
+            <g transform="translate(15, 18)">
+              <polygon points="28,16 48,28 48,52 28,64 8,52 8,28" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+              <circle cx="28" cy="40" r="12" fill="none" stroke="#0f172a" stroke-width="1.4"/>
+              <line x1="48" y1="40" x2="72" y2="40" stroke="#0f172a" stroke-width="1.8"/>
+              <line x1="70" y1="40" x2="70" y2="20" stroke="#0f172a" stroke-width="1.8"/>
+              <line x1="74" y1="40" x2="74" y2="20" stroke="#0f172a" stroke-width="1.8"/>
+              <text x="72" y="15" text-anchor="middle" font-family="Inter" font-size="11.5" font-weight="700">O</text>
+              <line x1="72" y1="40" x2="94" y2="50" stroke="#0f172a" stroke-width="1.8"/>
+              <text x="97" y="55" font-family="Inter" font-size="11.5" font-weight="700">CH₃</text>
+              <text x="58" y="88" text-anchor="middle" font-family="Inter" font-size="11" font-weight="700">Asetofenon</text>
+            </g>
+            <text x="150" y="62" font-family="Inter" font-size="18" font-weight="700">+</text>
+            <!-- Benzaldehida -->
+            <g transform="translate(170, 18)">
+              <polygon points="28,16 48,28 48,52 28,64 8,52 8,28" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+              <circle cx="28" cy="40" r="12" fill="none" stroke="#0f172a" stroke-width="1.4"/>
+              <line x1="48" y1="40" x2="72" y2="40" stroke="#0f172a" stroke-width="1.8"/>
+              <line x1="70" y1="40" x2="70" y2="20" stroke="#0f172a" stroke-width="1.8"/>
+              <line x1="74" y1="40" x2="74" y2="20" stroke="#0f172a" stroke-width="1.8"/>
+              <text x="72" y="15" text-anchor="middle" font-family="Inter" font-size="11.5" font-weight="700">O</text>
+              <line x1="72" y1="40" x2="90" y2="50" stroke="#0f172a" stroke-width="1.8"/>
+              <text x="93" y="55" font-family="Inter" font-size="11.5" font-weight="700">H</text>
+              <text x="52" y="88" text-anchor="middle" font-family="Inter" font-size="11" font-weight="700">Benzaldehida</text>
+            </g>
+            <!-- Panah -->
+            <g transform="translate(295, 58)">
+              <line x1="0" y1="0" x2="105" y2="0" stroke="#0f172a" stroke-width="2" marker-end="url(#p6-arr)"/>
+              <text x="50" y="-8" text-anchor="middle" font-family="Inter" font-size="10.5" font-weight="700" fill="#0f766e">NaOH 60%</text>
+              <text x="50" y="15" text-anchor="middle" font-family="Inter" font-size="10" fill="#475569">EtOH 95%, RT</text>
+            </g>
+            <!-- (E)-Chalcon -->
+            <g transform="translate(425, 18)">
+              <polygon points="28,16 48,28 48,52 28,64 8,52 8,28" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+              <circle cx="28" cy="40" r="12" fill="none" stroke="#0f172a" stroke-width="1.4"/>
+              <line x1="48" y1="40" x2="76" y2="28" stroke="#0f172a" stroke-width="1.8"/>
+              <line x1="74" y1="28" x2="74" y2="8" stroke="#0f172a" stroke-width="1.8"/>
+              <line x1="78" y1="28" x2="78" y2="8" stroke="#0f172a" stroke-width="1.8"/>
+              <text x="76" y="4" text-anchor="middle" font-family="Inter" font-size="11.5" font-weight="700">O</text>
+              <!-- Trans C=C -->
+              <line x1="76" y1="28" x2="104" y2="42" stroke="#0f172a" stroke-width="1.8"/>
+              <line x1="104" y1="42" x2="132" y2="28" stroke="#0f172a" stroke-width="1.8"/>
+              <line x1="107" y1="45" x2="131" y2="33" stroke="#0f172a" stroke-width="1.8"/>
+              <line x1="132" y1="28" x2="156" y2="40" stroke="#0f172a" stroke-width="1.8"/>
+              <polygon points="176,16 196,28 196,52 176,64 156,52 156,28" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+              <circle cx="176" cy="40" r="12" fill="none" stroke="#0f172a" stroke-width="1.4"/>
+              <text x="102" y="88" text-anchor="middle" font-family="Inter" font-size="11" font-weight="700" fill="#b45309">(E)-Chalcon (tl 55–58 °C)</text>
+            </g>
+            <text x="648" y="62" font-family="Inter" font-size="14" font-weight="700">+ H₂O</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- DEEP DIVE REKRISTALISASI (KISI-KISI WAJIB P6) -->
+      <div class="bg-white rounded-2xl border border-teal-200 p-6 shadow-xs space-y-4 text-xs sm:text-sm">
+        <h3 class="text-lg font-bold text-teal-950 border-b border-teal-100 pb-2">2. Deep Dive Rekristalisasi (Kisi-Kisi Wajib P6!)</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-teal-50/60 p-4 rounded-xl border border-teal-200 space-y-2">
+            <h4 class="font-bold text-teal-950">5 Syarat Pelarut Ideal (Mengapa Etanol 95%?)</h4>
+            <ol class="list-decimal list-inside space-y-1 text-xs text-slate-700">
+              <li>Melarutkan chalcon sangat baik saat panas, tetapi sukar melarutkannya saat dingin.</li>
+              <li>Tidak bereaksi secara kimia dengan chalcon.</li>
+              <li>Melarutkan pengotor (sisa benzaldehida, asetofenon, NaOH) saat dingin sehingga tertinggal di filtrat (<em>mother liquor</em>).</li>
+              <li>Titik didih rendah (etanol 78 °C) agar mudah diuapkan saat pengeringan.</li>
+              <li>Murah dan toksisitas rendah.</li>
+            </ol>
+          </div>
+          <div class="bg-amber-50/70 p-4 rounded-xl border border-amber-200 space-y-2">
+            <h4 class="font-bold text-amber-950">Titik Kritis &amp; Jebakan Rekristalisasi P6:</h4>
+            <ul class="list-disc list-inside space-y-1 text-xs text-slate-700">
+              <li><strong>Bahaya <em>Oiling Out</em>:</strong> Karena titik leleh chalcon rendah (<strong>55–58 °C</strong> &lt; td etanol 78 °C), jangan panaskan berlebih atau pakai oven panas saat mengeringkan — chalcon bisa meleleh jadi tetesan minyak!</li>
+              <li><strong>Tambah etanol panas sedikit demi sedikit:</strong> Agar larutan tepat jenuh; kelebihan pelarut membuat kristal gagal terbentuk dan <em>yield</em> drop.</li>
+              <li><strong>Mengapa massa berkurang setelah rekristalisasi?</strong> Karena pengotor dan sebagian kecil chalcon yang larut di filtrat dingin terbuang — <em>yield</em> turun, tetapi <strong>kemurnian naik drastis</strong>!</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Prosedur, Stoikiometri & KLT -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs sm:text-sm">
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-2">
+          <h3 class="text-base font-bold text-slate-900 border-b border-slate-100 pb-2">3. Prosedur &amp; KLT P6</h3>
+          <p class="text-slate-700 leading-relaxed">
+            0,005 mol benzaldehida (0,51 mL) + 0,005 mol asetofenon (0,58 mL) + 4 mL etanol 95% → aduk 8–10 menit → tambah 0,5 mL NaOH 60% tetes demi tetes + aduk 10–15 menit → <em>ice bath</em> + 10 mL aquades dingin → saring &amp; timbang <em>crude</em> → rekristalisasi etanol 95% panas → <em>ice bath</em> → saring + bilas etanol dingin → keringkan suhu ruang.
+          </p>
+          <p class="text-xs text-slate-700 pt-1"><strong>Uji KLT:</strong> Eluen <strong>Etil asetat : n-Heksana = 1 : 2</strong> (4 noda: benzaldehida, asetofenon, co-spot, chalcon).</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-2">
+          <h3 class="text-base font-bold text-slate-900 border-b border-slate-100 pb-2">4. Stoikiometri P6</h3>
+          <div class="font-mono text-xs bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-1.5">
+            <p>• Benzaldehida = 0,005 mol | Asetofenon = 0,005 mol (1:1)</p>
+            <p class="pt-2 border-t border-slate-200 text-emerald-800 font-bold">
+              Massa Teoritis Chalcon (Mr = 208,26):<br/>
+              = 0,005 × 208,26 = <u>1,041 gram</u>
+            </p>
+            <p class="font-sans text-[11px] text-slate-600 pt-1">Jika massa <em>crude</em> &gt; 1,04 g, penyebabnya kristal masih basah (air/etanol) atau masih mengandung pengotor NaOH.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Prediksi Soal P6 -->
+      <div class="bg-white rounded-2xl border border-indigo-200 p-6 shadow-xs space-y-3 text-sm">
+        <h3 class="text-lg font-bold text-indigo-950 flex items-center gap-2">
+          <span class="px-2 py-0.5 rounded bg-indigo-600 text-white text-xs">QUIZ EAP</span>
+          Prediksi Soal EAP Percobaan 6 (Chalcon)
+        </h3>
+        <div class="border border-slate-200 rounded-xl p-4">
+          <p class="font-semibold">1. Jelaskan prinsip dasar rekristalisasi dan sebutkan 4 syarat pelarut rekristalisasi yang ideal!</p>
+          <button onclick="toggleAnswer(this)" class="mt-2 text-xs font-semibold text-indigo-700 cursor-pointer">▶ Lihat Pembahasan Lengkap</button>
+          <div class="answer-box mt-2 pt-2 border-t border-slate-100 text-xs text-slate-700">Prinsip: perbedaan kelarutan zat target dan pengotor pada suhu panas vs dingin. Syarat pelarut: (1) melarutkan produk saat panas, tidak larut saat dingin; (2) tidak bereaksi dengan produk; (3) melarutkan pengotor saat dingin; (4) titik didih rendah agar mudah diuapkan.</div>
+        </div>
+        <div class="border border-slate-200 rounded-xl p-4">
+          <p class="font-semibold">2. Apa itu fenomena "oiling out" pada rekristalisasi chalcon dan mengapa pengeringan chalcon tidak boleh pakai oven suhu tinggi?</p>
+          <button onclick="toggleAnswer(this)" class="mt-2 text-xs font-semibold text-indigo-700 cursor-pointer">▶ Lihat Pembahasan Lengkap</button>
+          <div class="answer-box mt-2 pt-2 border-t border-slate-100 text-xs text-slate-700">Titik leleh chalcon sangat rendah (<strong>55–58 °C</strong>). Jika dipanaskan terlalu tinggi saat rekristalisasi atau pengeringan, chalcon akan meleleh menjadi tetesan minyak (<em>oiling out</em>) alih-alih membentuk kristal padat.</div>
+        </div>
+        <div class="border border-slate-200 rounded-xl p-4">
+          <p class="font-semibold">3. Mengapa massa kristal chalcon setelah rekristalisasi lebih kecil dibanding massa crude? Apakah percobaan tersebut gagal?</p>
+          <button onclick="toggleAnswer(this)" class="mt-2 text-xs font-semibold text-indigo-700 cursor-pointer">▶ Lihat Pembahasan Lengkap</button>
+          <div class="answer-box mt-2 pt-2 border-t border-slate-100 text-xs text-slate-700">Tidak gagal! Penurunan massa wajar karena pengotor (sisa reaktan, NaOH, air) serta sebagian kecil chalcon yang larut di filtrat dingin terbuang, sehingga kemurnian produk meningkat signifikan.</div>
+        </div>
+        <div class="border border-slate-200 rounded-xl p-4">
+          <p class="font-semibold">4. Mengapa isomer (E)-chalcon lebih dominan terbentuk daripada isomer (Z)-chalcon?</p>
+          <button onclick="toggleAnswer(this)" class="mt-2 text-xs font-semibold text-indigo-700 cursor-pointer">▶ Lihat Pembahasan Lengkap</button>
+          <div class="answer-box mt-2 pt-2 border-t border-slate-100 text-xs text-slate-700">Pada isomer (E)/trans, gugus fenil dan benzoil yang meruah berada pada sisi berlawanan sehingga halangan steriknya jauh lebih kecil dan lebih stabil secara termodinamika.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 7: BONUS — SE & SN AROMATIK + MASTER CHEAT SHEET                  -->
+    <!-- ===================================================================== -->
+    <section id="tab-bonus" class="tab-panel space-y-6">
+      <div class="bg-indigo-50 border-l-4 border-indigo-600 rounded-xl p-5 shadow-xs">
+        <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-indigo-800 bg-indigo-200/70 px-2.5 py-1 rounded-md mb-2">
+          Kisi-Kisi Tambahan Aslab
+        </span>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">SE Aromatik vs. SN Aromatik &amp; Master Cheat Sheet P1–P6</h2>
+        <p class="text-xs sm:text-sm text-indigo-950 mt-1">
+          <em>"Tambahan, jangan lupa dipelajari lagi SE dan SN Aromatik ya adiks-adiks"</em> — Sangat relevan dengan P4 (Asetanilida) dan P5 (Resorsinol / 4-Metilumbelliferona).
+        </p>
+      </div>
+
+      <!-- SEAr vs SNAr -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 text-xs sm:text-sm">
+        <!-- SEAr -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-4">
+          <h3 class="text-base font-bold text-teal-900 border-b border-slate-100 pb-2">1. Substitusi Elektrofilik Aromatik (SEAr / EAS)</h3>
+          <p class="text-slate-700 leading-relaxed">
+            Cincin benzena kaya elektron π berperan sebagai <strong>nukleofil</strong> menyerang <strong>elektrofil (E<sup>+</sup>)</strong> dalam 2 tahap: (1) Serangan π ke E<sup>+</sup> membentuk <strong>Ion Arenium / Kompleks σ</strong> (tahap lambat, aromatisitas hilang sementara ~36 kkal/mol); (2) Deprotonasi untuk <strong>re-aromatisasi</strong> (tahap cepat).
+          </p>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs space-y-1.5">
+            <p class="font-bold text-slate-900">Tabel Efek Substituen (Wajib Hafal):</p>
+            <p>• <strong class="text-emerald-700">Aktivator Kuat (o,p):</strong> –NH<sub>2</sub>, –NR<sub>2</sub>, –OH, –O<sup>−</sup> <em>(Resorsinol P5, Anilin P4)</em></p>
+            <p>• <strong class="text-emerald-600">Aktivator Sedang (o,p):</strong> –NHCOCH<sub>3</sub> <em>(Asetanilida P4)</em>, –OR, –OCOR <em>(Aspirin P3)</em></p>
+            <p>• <strong class="text-amber-700">Deaktivator Lemah (o,p — Pengecualian!):</strong> –F, –Cl, –Br, –I (-I kuat mendeaktivasi, +M mengarah o,p)</p>
+            <p>• <strong class="text-red-700">Deaktivator Kuat (meta):</strong> –NO<sub>2</sub>, –NR<sub>3</sub><sup>+</sup>, –CN, –SO<sub>3</sub>H, –CHO, –COR, –COOH</p>
+          </div>
+        </div>
+
+        <!-- SNAr -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-4">
+          <h3 class="text-base font-bold text-indigo-900 border-b border-slate-100 pb-2">2. Substitusi Nukleofilik Aromatik (SNAr / NAS)</h3>
+          <p class="text-slate-700 leading-relaxed">
+            Cincin aromatik <strong>miskin elektron</strong> berperan sebagai <strong>elektrofil</strong> diserang nukleofil (Nu<sup>−</sup>). <strong>TIDAK</strong> lewat S<sub>N</sub>1/S<sub>N</sub>2 biasa (karbon sp<sup>2</sup> &amp; halangan cincin). Ada 3 mekanisme utama:
+          </p>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs space-y-2">
+            <p><strong>1. Adisi-Eliminasi (SNAr Klasik):</strong> Syarat mutlak ada <strong>EWG kuat (–NO<sub>2</sub>, –CN) di posisi orto/para</strong> untuk menstabilkan karbanion <strong>Kompleks Meisenheimer</strong>. Urutan laju halida unik: <strong>F &gt; Cl &gt; Br &gt; I</strong> (karena efek -I atom F menstabilkan tahap adisi lambat!).</p>
+            <p><strong>2. Eliminasi-Adisi (Intermediet Benzuna):</strong> Tanpa EWG, butuh basa sangat kuat (NaNH<sub>2</sub>/NH<sub>3</sub> cair atau NaOH 350 °C) → terbentuk ikatan rangkap tiga cincin (<em>benzyne</em>) → menghasilkan campuran isomer posisi.</p>
+            <p><strong>3. Garam Diazonium (ArN<sub>2</sub><sup>+</sup>):</strong> –N<sub>2</sub><sup>+</sup> adalah <em>leaving group</em> super baik (reaksi Sandmeyer: CuCl, CuBr, CuCN, KI, H<sub>2</sub>O).</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Master Cheat Sheet 1 Halaman -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-3">
+        <h3 class="text-lg font-bold text-slate-900 border-b border-slate-100 pb-2">3. Master Cheat Sheet Perbandingan 6 Percobaan SINSO</h3>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+          <table class="w-full text-left text-[11px] sm:text-xs border-collapse">
+            <thead class="bg-slate-900 text-white">
+              <tr>
+                <th class="p-2.5">Percobaan</th>
+                <th class="p-2.5">Jenis Reaksi</th>
+                <th class="p-2.5">Starting Materials &amp; Katalis</th>
+                <th class="p-2.5">Kondisi &amp; Rekristalisasi</th>
+                <th class="p-2.5">Eluen KLT &amp; Titik Leleh</th>
+                <th class="p-2.5">Massa Teoritis</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              <tr>
+                <td class="p-2.5 font-bold">P1. Dibenzalaseton</td>
+                <td class="p-2.5">Claisen–Schmidt (2×)</td>
+                <td class="p-2.5">2 Benzaldehida + 1 Aseton (NaOH)</td>
+                <td class="p-2.5">&lt;20 °C (2 tahap) • EtOH</td>
+                <td class="p-2.5">Hex:EA (3:1) • 110–112 °C</td>
+                <td class="p-2.5 font-mono font-bold">3,69 g</td>
+              </tr>
+              <tr class="bg-slate-50">
+                <td class="p-2.5 font-bold">P2. Benzoin</td>
+                <td class="p-2.5">Kondensasi Benzoin (Umpolung)</td>
+                <td class="p-2.5">2 Benzaldehida (KCN)</td>
+                <td class="p-2.5">Refluks 70–80 °C • Cuci EtOH panas</td>
+                <td class="p-2.5">Hex:EA (2:1) • 134–137 °C</td>
+                <td class="p-2.5 font-mono font-bold">12,42 g</td>
+              </tr>
+              <tr>
+                <td class="p-2.5 font-bold">P3. Aspirin</td>
+                <td class="p-2.5">O-Asetilasi Fenol</td>
+                <td class="p-2.5">As. Salisilat + Anhidrida Asetat (H<sub>2</sub>SO<sub>4</sub>)</td>
+                <td class="p-2.5">45–50 °C • EtOH + Air panas</td>
+                <td class="p-2.5">EA:Hex (1:1) • 135–136 °C (+Uji FeCl<sub>3</sub>)</td>
+                <td class="p-2.5 font-mono font-bold">3,91 g</td>
+              </tr>
+              <tr class="bg-slate-50">
+                <td class="p-2.5 font-bold">P4. Asetanilida</td>
+                <td class="p-2.5">Amidasi Termal</td>
+                <td class="p-2.5">Anilin + As. Asetat Glasial</td>
+                <td class="p-2.5">Destilasi 68→120 °C • Air panas + Karbon aktif</td>
+                <td class="p-2.5">Hex:EA • 113–115 °C</td>
+                <td class="p-2.5 font-mono font-bold">7,42 g</td>
+              </tr>
+              <tr>
+                <td class="p-2.5 font-bold">P5. 4-MU</td>
+                <td class="p-2.5">Kondensasi Pechmann (SEAr)</td>
+                <td class="p-2.5">Resorsinol + Etil Asetoasetat (H<sub>2</sub>SO<sub>4</sub>)</td>
+                <td class="p-2.5">5 °C • NaOH 10% / H<sub>2</sub>SO<sub>4</sub> + EtOH</td>
+                <td class="p-2.5">EA:Hex (1:1 / 2:1) • 185–186 °C</td>
+                <td class="p-2.5 font-mono font-bold">1,76 g</td>
+              </tr>
+              <tr class="bg-slate-50">
+                <td class="p-2.5 font-bold">P6. Chalcon</td>
+                <td class="p-2.5">Claisen–Schmidt (1×)</td>
+                <td class="p-2.5">Asetofenon + Benzaldehida (NaOH 60%)</td>
+                <td class="p-2.5">RT • EtOH 95% (awas <em>oiling out</em>!)</td>
+                <td class="p-2.5">EA:Hex (1:2) • 55–58 °C</td>
+                <td class="p-2.5 font-mono font-bold">1,041 g</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Prediksi Soal SEAr & SNAr -->
+      <div class="bg-white rounded-2xl border border-indigo-200 p-6 shadow-xs space-y-3 text-sm">
+        <h3 class="text-lg font-bold text-indigo-950 flex items-center gap-2">
+          <span class="px-2 py-0.5 rounded bg-indigo-600 text-white text-xs">QUIZ EAP</span>
+          Prediksi Soal EAP Khusus SEAr &amp; SNAr
+        </h3>
+        <div class="border border-slate-200 rounded-xl p-4">
+          <p class="font-semibold">1. Mengapa pada SNAr (adisi-eliminasi), aril fluorida (Ar–F) bereaksi jauh lebih cepat daripada aril iodida (Ar–I)?</p>
+          <button onclick="toggleAnswer(this)" class="mt-2 text-xs font-semibold text-indigo-700 cursor-pointer">▶ Lihat Pembahasan Lengkap</button>
+          <div class="answer-box mt-2 pt-2 border-t border-slate-100 text-xs text-slate-700">Tahap penentu laju pada SNAr adalah <strong>tahap adisi nukleofil</strong> membentuk kompleks Meisenheimer (bukan pemutusan ikatan C–X). Atom F sangat elektronegatif sehingga memberikan efek induksi -I terkuat yang membuat C-ipso paling positif (δ<sup>+</sup>) dan menstabilkan karbanion intermediet.</div>
+        </div>
+        <div class="border border-slate-200 rounded-xl p-4">
+          <p class="font-semibold">2. Mengapa gugus penarik elektron (seperti –NO<sub>2</sub>) harus berada di posisi orto atau para (bukan meta) agar SNAr berjalan cepat?</p>
+          <button onclick="toggleAnswer(this)" class="mt-2 text-xs font-semibold text-indigo-700 cursor-pointer">▶ Lihat Pembahasan Lengkap</button>
+          <div class="answer-box mt-2 pt-2 border-t border-slate-100 text-xs text-slate-700">Pada kompleks Meisenheimer, muatan negatif hanya terdelokalisasi pada karbon posisi <strong>orto dan para</strong> terhadap gugus pergi. Jika –NO<sub>2</sub> ada di posisi <em>orto/para</em>, muatan negatif dapat masuk langsung ke gugus –NO<sub>2</sub> lewat resonansi.</div>
+        </div>
+        <div class="border border-slate-200 rounded-xl p-4">
+          <p class="font-semibold">3. Mengapa halogen (–Cl, –Br) disebut deaktivator pada SEAr tetapi tetap menjadi pengarah orto-para?</p>
+          <button onclick="toggleAnswer(this)" class="mt-2 text-xs font-semibold text-indigo-700 cursor-pointer">▶ Lihat Pembahasan Lengkap</button>
+          <div class="answer-box mt-2 pt-2 border-t border-slate-100 text-xs text-slate-700">Efek induksi penarik elektron (<strong>-I</strong>) halogen lebih dominan daripada resonansi (+M) sehingga menurunkan kerapatan elektron cincin (mendeaktivasi laju). Namun saat terjadi serangan di posisi <em>orto/para</em>, PEB halogen dapat mendonorkan elektron lewat resonansi (+M) untuk menstabilkan ion arenium.</div>
+        </div>
+        <div class="border border-slate-200 rounded-xl p-4">
+          <p class="font-semibold">4. Apa perbedaan intermediet utama antara SEAr, SNAr Adisi-Eliminasi, dan SNAr Eliminasi-Adisi?</p>
+          <button onclick="toggleAnswer(this)" class="mt-2 text-xs font-semibold text-indigo-700 cursor-pointer">▶ Lihat Pembahasan Lengkap</button>
+          <div class="answer-box mt-2 pt-2 border-t border-slate-100 text-xs text-slate-700"><strong>SEAr:</strong> Karbokation <em>Ion Arenium (Kompleks σ)</em>. <strong>SNAr Adisi-Eliminasi:</strong> Karbanion <em>Kompleks Meisenheimer</em>. <strong>SNAr Eliminasi-Adisi:</strong> Cincin dengan ikatan rangkap tiga <em>Benzuna (Benzyne)</em>.</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="no-print max-w-6xl mx-auto px-4 sm:px-6 py-6 text-center text-xs text-slate-400 border-t border-slate-200 mt-8">
+    EAP SINSO SK234551 Master Study Hub • Departemen Kimia FSAD ITS • Semoga Sukses EAP!
+  </footer>
+
+  <!-- ================= INTERACTIVE SCRIPT ================= -->
+  <script>
+    /**
+     * Berpindah antar tab percobaan (p1..p6, bonus)
+     */
+    function switchTab(tabId) {
+      // Sembunyikan semua panel
+      document.querySelectorAll('.tab-panel').forEach(panel => {
+        panel.classList.remove('active');
+      });
+      // Reset semua tombol tab
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        if (btn.id === 'btn-bonus') {
+          btn.className = 'tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200';
+        } else {
+          btn.className = 'tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer text-slate-600 hover:bg-slate-200/70 hover:text-slate-900';
+        }
+      });
+
+      // Aktifkan panel dan tombol terpilih
+      const targetPanel = document.getElementById('tab-' + tabId);
+      const targetBtn = document.getElementById('btn-' + tabId);
+      if (targetPanel) targetPanel.classList.add('active');
+      if (targetBtn) {
+        if (tabId === 'bonus') {
+          targetBtn.className = 'tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer bg-indigo-600 text-white shadow-xs border border-indigo-600';
+        } else {
+          targetBtn.className = 'tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer bg-slate-900 text-white shadow-xs';
+        }
+      }
+
+      // Scroll mulus ke atas konten
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /**
+     * Toggle buka/tutup pembahasan soal prediksi EAP
+     */
+    function toggleAnswer(btn) {
+      const box = btn.nextElementSibling;
+      if (!box) return;
+      const isOpen = box.classList.toggle('open');
+      btn.textContent = isOpen ? '▼ Sembunyikan Pembahasan' : '▶ Lihat Pembahasan Lengkap';
+    }
+  </script>
+</body>
+</html>
